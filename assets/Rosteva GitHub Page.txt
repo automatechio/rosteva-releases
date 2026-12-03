@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rosteva | برنامج إدارة جداول وروستر التمريض</title>
+    <meta name="description" content="Rosteva هو برنامج ديسكتوب يعمل بدون إنترنت لمساعدة مشرفي التمريض على إعداد جداول الورديات والراحات والتقارير بدقة وفي ربع الوقت.">
+    
+    <!-- Google Fonts: IBM Plex Sans Arabic & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#172D46',
+                        teal: '#168C88',
+                        softgray: '#F3F5F7',
+                        amber: '#E6A65D',
+                    },
+                    fontFamily: {
+                        sans: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+                        en: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-softgray text-navy font-sans antialiased selection:bg-teal selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand -->
+            <div class="flex items-center gap-3">
+                <!-- Simple SVG Logo Mark -->
+                <div class="w-10 h-10 rounded-xl bg-navy flex flex-col items-center justify-center p-1.5 shadow-sm">
+                    <div class="w-full h-1.5 bg-teal rounded-full mb-1"></div>
+                    <div class="w-3/4 h-1.5 bg-amber rounded-full self-start mb-1"></div>
+                    <div class="w-4/5 h-1.5 bg-teal rounded-full self-end"></div>
+                </div>
+                <div>
+                    <span class="font-en font-bold text-2xl tracking-tight text-navy block leading-none">Rosteva</span>
+                    <span class="text-[11px] font-medium text-teal tracking-wide">إدارة جداول التمريض</span>
+                </div>
+            </div>
+
+            <!-- Links -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+                <a href="#problem" class="hover:text-teal transition">لماذا Rosteva؟</a>
+                <a href="#features" class="hover:text-teal transition">المميزات</a>
+                <a href="#principles" class="hover:text-teal transition">الخصوصية والأمان</a>
+                <a href="#download" class="hover:text-teal transition">التحميل والتجربة</a>
+            </div>
+
+            <!-- CTA Button -->
+            <a href="#download" class="bg-teal hover:bg-[#127370] text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition shadow-sm">
+                حمّل النسخة التجريبية
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-16 pb-20 lg:pt-24 lg:pb-28 bg-gradient-to-b from-white to-softgray">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+            <div class="inline-flex items-center gap-2 bg-teal/10 text-teal px-4 py-1.5 rounded-full text-sm font-semibold mb-6">
+                <span class="w-2 h-2 rounded-full bg-teal animate-pulse"></span>
+                الإصدار 1.0.1 متاح الآن لنظام ويندوز (Windows)
+            </div>
+            
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-navy leading-tight mb-6">
+                وقت أقل في إدارة الجداول،<br>
+                <span class="text-teal">وسيطرة أكبر على تنظيم فريقك.</span>
+            </h1>
+            
+            <p class="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed mb-10">
+                <strong>Rosteva</strong> هو برنامج ديسكتوب عملي صُمم خصيصاً لمشرفي التمريض ورؤساء الأقسام؛ لتجهيز روستر الشهر، وتوزيع الورديات والراحات، واكتشاف التعارضات، وطباعة التقارير بدقة تامة — <strong>بدون الحاجة للإنترنت.</strong>
+            </p>
+
+            <!-- Action Buttons -->
+            <div id="download" class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
+                <!-- استبدل الرابط أدناه بالرابط المباشر لملف .exe من GitHub Releases -->
+                <a href="https://github.com/automatechio/rosteva-releases/releases/download/v1.0.1/Rosteva_Setup_1.0.1.exe" class="w-full sm:w-auto flex items-center justify-center gap-3 bg-navy hover:bg-[#0f1f31] text-white font-bold text-lg px-8 py-4 rounded-2xl shadow-lg shadow-navy/20 transition transform hover:-translate-y-0.5">
+                    <svg class="w-6 h-6 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    تحميل مجاني لويندوز (تجربة 14 يوم)
+                </a>
+                
+                <a href="https://wa.me/201002686720?text=السلام%20عليكم،%20أريد%20الاستفسار%20عن%20برنامج%20Rosteva" target="_blank" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-white hover:bg-gray-50 text-navy border border-gray-300 font-semibold text-lg px-7 py-4 rounded-2xl transition">
+                    تواصل عبر واتساب
+                </a>
+            </div>
+            
+            <p class="text-xs sm:text-sm text-gray-500">
+                يعمل على Windows 10 / 11 (64-bit) &bull; لا يتطلب اشتراكاً شهرياً &bull; بياناتك تبقى على جهازك 100%
+            </p>
+        </div>
+    </header>
+
+    <!-- Problem vs Solution Section -->
+    <section id="problem" class="py-20 bg-white border-y border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <h2 class="text-3xl font-bold text-navy mb-4">وداعاً لإرهاق الورق ومعادلات الإكسل المعقدة</h2>
+                <p class="text-gray-600">صُمم Rosteva من قلب واقع العمل التمريضي ليحل المشاكل اليومية التي يواجهها كل مشرف قسم.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Old Way -->
+                <div class="bg-red-50/50 border border-red-100 rounded-3xl p-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold text-xl">✕</span>
+                        <h3 class="text-xl font-bold text-navy">الطريقة التقليدية (الإكسل والورق)</h3>
+                    </div>
+                    <ul class="space-y-4 text-gray-700">
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-500 mt-1">•</span>
+                            <span>ساعات طويلة ضائعة كل شهر في توزيع النوبتجيات والراحات يدوياً.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-500 mt-1">•</span>
+                            <span>أخطاء غير مقصودة في حساب ساعات العمل أو تكرار الورديات المتعبة.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-500 mt-1">•</span>
+                            <span>صعوبة اكتشاف العجز في تغطية القسم خلال أيام معينة قبل اعتماد الجدول.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-500 mt-1">•</span>
+                            <span>تشتت ملفات الموظفين وصعوبة تجهيز كشوف طباعة منسقة للإدارة.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Rosteva Way -->
+                <div class="bg-teal/5 border border-teal/20 rounded-3xl p-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="w-10 h-10 rounded-full bg-teal text-white flex items-center justify-center font-bold text-xl">✓</span>
+                        <h3 class="text-xl font-bold text-navy">مع برنامج Rosteva</h3>
+                    </div>
+                    <ul class="space-y-4 text-gray-700">
+                        <li class="flex items-start gap-3">
+                            <span class="text-teal font-bold mt-1">✓</span>
+                            <span>توزيع سريع للورديات والراحات مع أدوات التعديل الجماعي وتبديل النوبتجيات بين الزملاء.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-teal font-bold mt-1">✓</span>
+                            <span>حساب تلقائي وفوري لساعات العمل والعدالة في التوزيع لكل ممرض.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-teal font-bold mt-1">✓</span>
+                            <span>تنبيهات ذكية فورية عند وجود أي تعارض أو عجز في تغطية القسم.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-teal font-bold mt-1">✓</span>
+                            <span>تصدير فوري لجداول PDF و Excel عربية منسقة وجاهزة للطباعة والاعتماد.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-softgray">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-navy mb-4">كل ما تحتاجه لإدارة قسمك في مكان واحد</h2>
+                <p class="text-gray-600">أدوات عملية، واضحة، وسريعة الاستجابة مصممة خصيصاً لبيئة المستشفيات.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Feature 1 -->
+                <div class="bg-white p-7 rounded-2xl border border-gray-200 hover:border-teal/50 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-teal/10 text-teal flex items-center justify-center mb-5 text-2xl">📋</div>
+                    <h3 class="text-xl font-bold text-navy mb-2">إدارة الأقسام والفرق</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">أنشئ أقسامك، أضف طاقم التمريض بشكل فردي أو جماعي، ورتبهم بسهولة مع حفظ كافة بياناتهم الوظيفية.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white p-7 rounded-2xl border border-gray-200 hover:border-teal/50 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-amber/15 text-amber flex items-center justify-center mb-5 text-2xl">⚡</div>
+                    <h3 class="text-xl font-bold text-navy mb-2">توزيع وتعديل فائق السرعة</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">ملء سريع للراحات، نسخ وتكرار، حذف جماعي، وإمكانية تبديل الورديات (Shift Swap) بين الزملاء بضغطة زر.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white p-7 rounded-2xl border border-gray-200 hover:border-teal/50 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-navy/10 text-navy flex items-center justify-center mb-5 text-2xl">📊</div>
+                    <h3 class="text-xl font-bold text-navy mb-2">إحصائيات وساعات العمل</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">متابعة دقيقة لإجمالي ساعات العمل لكل ممرض، وتوزيع النوبتجيات، لضمان العدالة والشفافية داخل القسم.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-white p-7 rounded-2xl border border-gray-200 hover:border-teal/50 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-teal/10 text-teal flex items-center justify-center mb-5 text-2xl">🛡️</div>
+                    <h3 class="text-xl font-bold text-navy mb-2">كشف التعارضات الذكي</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">ينبهك البرنامج فوراً في حال وجود ورديات متداخلة أو نقص في تغطية اليوم قبل طباعة الجدول النهائي.</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="bg-white p-7 rounded-2xl border border-gray-200 hover:border-teal/50 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-amber/15 text-amber flex items-center justify-center mb-5 text-2xl">🖨️</div>
+                    <h3 class="text-xl font-bold text-navy mb-2">تقارير PDF و Excel جاهزة</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">صدّر الروستر الشهري للقسم أو تقارير فردية بتنسيق عربي احترافي (RTL) جاهز للطباعة والتعليق فوراً.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="bg-white p-7 rounded-2xl border border-gray-200 hover:border-teal/50 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-navy/10 text-navy flex items-center justify-center mb-5 text-2xl">💾</div>
+                    <h3 class="text-xl font-bold text-navy mb-2">أوفلاين ونسخ احتياطي</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">يعمل بالكامل بدون إنترنت، مع إمكانية أخذ نسخة احتياطية لبياناتك أو نقلها لجهاز آخر بكل سهولة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Principles (Trust Section) -->
+    <section id="principles" class="py-16 bg-navy text-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <div class="p-4">
+                    <div class="text-amber font-bold text-lg mb-2">القرار بيدك دائماً (Manual First)</div>
+                    <p class="text-gray-300 text-sm leading-relaxed">البرنامج أداة لمساعدتك، ولا يقوم بأي تعديلات صامتة أو مفاجئة على الجدول دون موافقتك المباشرة.</p>
+                </div>
+                <div class="p-4 border-y md:border-y-0 md:border-x border-white/10">
+                    <div class="text-teal font-bold text-lg mb-2">خصوصية كاملة (Offline-First)</div>
+                    <p class="text-gray-300 text-sm leading-relaxed">جميع بيانات الممرضين والجداول محفوظة محلياً على جهازك فقط، ولا يتم رفعها لأي خوادم خارجية.</p>
+                </div>
+                <div class="p-4">
+                    <div class="text-amber font-bold text-lg mb-2">تجربة 14 يوم بدون التزام</div>
+                    <p class="text-gray-300 text-sm leading-relaxed">جرّب كافة مميزات البرنامج بنفسك على روستر قسمك لمدة أسبوعين مجاناً قبل قرار التفعيل.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-20 bg-white text-center">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <h2 class="text-3xl font-bold text-navy mb-4">جاهز لتنظيم روستر الشهر القادم بسهولة؟</h2>
+            <p class="text-gray-600 mb-8 text-lg">حمّل Rosteva الآن وجربه مجاناً لمدة 14 يوم، وإذا كان لديك أي استفسار فنحن معك مباشرة على واتساب.</p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://github.com/automatechio/rosteva-releases/releases/download/v1.0.1/Rosteva_Setup_1.0.1.exe" class="w-full sm:w-auto bg-teal hover:bg-[#127370] text-white font-bold px-8 py-4 rounded-2xl shadow-md transition">
+                    تحميل Rosteva v1.0.1 لويندوز
+                </a>
+                <a href="https://wa.me/201002686720?text=السلام%20عليكم،%20أريد%20تفعيل%20أو%20الاستفسار%20عن%20Rosteva" target="_blank" class="w-full sm:w-auto bg-softgray hover:bg-gray-200 text-navy font-semibold px-8 py-4 rounded-2xl transition">
+                    تواصل مع الدعم الفني
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-softgray border-t border-gray-200 py-10 text-center text-sm text-gray-500">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <span class="font-en font-bold text-navy">Rosteva</span> &mdash; تطوير وتصميم: <strong class="text-navy">Abdallah Elahmar</strong>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="mailto:automatech.io+rosteva-app@gmail.com" class="hover:text-teal transition">البريد الإلكتروني</a>
+                <a href="https://wa.me/201002686720" target="_blank" class="hover:text-teal transition">واتساب بيزنس</a>
+            </div>
+            <div>
+                &copy; 2026 Rosteva. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

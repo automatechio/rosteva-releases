@@ -1,10 +1,11 @@
 {
-    "version":  "1.0.0",
+    "version":  "1.0.1",
     "releaseDate":  "2026-12-03",
     "notes":  [
-                  "الإصدار الأول الرسمي من Rosteva لإدارة جداول التمريض."
+                  "إصلاح فتح روابط واتساب والبريد الإلكتروني على ويندوز وإضافة خيار فتح Gmail في المتصفح.",
+                  "تحسين عرض مدة الترخيص وتواريخ البداية والانتهاء."
               ],
-    "downloadUrl":  "https://github.com/automatechio/rosteva-releases/releases/download/v1.0.0/Rosteva_Setup_1.0.0.exe",
-    "sha256":  "6cf507087808146d2c0ba62f7b0b94789bf85ebd03e5164bd24add96d22d4c24",
-    "fileSizeBytes":  12036545
+    "downloadUrl":  "https://github.com/automatechio/rosteva-releases/releases/download/v1.0.1/Rosteva_Setup_1.0.1.exe",
+    "sha256":  "b28504e2804fca2399795252e16bfc096084c31dfbe77ffac07e6136a1ca78f7",
+    "fileSizeBytes":  12037052
 }

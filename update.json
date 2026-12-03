@@ -1,8 +1,10 @@
 {
-  "version": "1.0.0",
-  "releaseDate": "2026-12-03",
-  "notes": ["الإصدار الأول الرسمي لنظام Rosteva لإدارة جداول التمريض."],
-  "downloadUrl": "https://github.com/automatechio/rosteva-releases/releases/download/v1.0.0/Rosteva_Setup_1.0.0.exe",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-  "fileSizeBytes": 0
+    "version":  "1.0.0",
+    "releaseDate":  "2026-12-03",
+    "notes":  [
+                  "الإصدار الأول الرسمي من Rosteva لإدارة جداول التمريض."
+              ],
+    "downloadUrl":  "https://github.com/automatechio/rosteva-releases/releases/download/v1.0.0/Rosteva_Setup_1.0.0.exe",
+    "sha256":  "6cf507087808146d2c0ba62f7b0b94789bf85ebd03e5164bd24add96d22d4c24",
+    "fileSizeBytes":  12036545
 }

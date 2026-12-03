@@ -14,7 +14,7 @@
 ## تحميل أحدث إصدار | Download Latest Release
 
 - **Windows Installer (`Windows 10 / 11 — 64-bit`):**
-  [Rosteva_Setup_1.0.0.exe (v1.0.1)](https://github.com/automatechio/rosteva-releases/releases/latest/download/Rosteva_Setup_1.0.1.exe)
+  [Rosteva_Setup_1.0.1.exe (v1.0.1)]([https://github.com/automatechio/rosteva-releases/releases/latest/download/Rosteva_Setup_1.0.1.exe](https://github.com/automatechio/rosteva-releases/releases/download/v1.0.1/Rosteva_Setup_1.0.1.exe))
 - جميع الإصدارات السابقة والحالية متوفرة عبر صفحة [Releases](https://github.com/automatechio/rosteva-releases/releases).
 
 ---

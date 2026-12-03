@@ -149,58 +149,15 @@
                         </div>
 
                         <!-- Roster Table Preview -->
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-xs sm:text-sm text-center border-collapse">
-                                <thead>
-                                    <tr class="bg-gray-50 text-gray-500 border-b border-gray-200">
-                                        <th class="py-3 px-4 text-right font-bold text-navy">الاسم</th>
-                                        <th class="py-3 px-2">السبت 1</th>
-                                        <th class="py-3 px-2">الأحد 2</th>
-                                        <th class="py-3 px-2">الإثنين 3</th>
-                                        <th class="py-3 px-2">الثلاثاء 4</th>
-                                        <th class="py-3 px-2">الأربعاء 5</th>
-                                        <th class="py-3 px-2">الخميس 6</th>
-                                        <th class="py-3 px-3 font-bold text-navy">الساعات</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-gray-100 font-semibold">
-                                    <tr class="hover:bg-gray-50/80">
-                                        <td class="py-3 px-4 text-right text-navy">أ. أحمد محمود</td>
-                                        <td class="p-1.5"><span class="block bg-teal/15 text-teal py-1 rounded-md">صباحي</span></td>
-                                        <td class="p-1.5"><span class="block bg-teal/15 text-teal py-1 rounded-md">صباحي</span></td>
-                                        <td class="p-1.5"><span class="block bg-navy/10 text-navy py-1 rounded-md">لونج L</span></td>
-                                        <td class="p-1.5"><span class="block bg-gray-100 text-gray-500 py-1 rounded-md">راحة</span></td>
-                                        <td class="p-1.5"><span class="block bg-amber/20 text-navy py-1 rounded-md">مسائي</span></td>
-                                        <td class="p-1.5"><span class="block bg-teal/15 text-teal py-1 rounded-md">صباحي</span></td>
-                                        <td class="py-3 px-3 font-en text-teal font-bold">48h</td>
-                                    </tr>
-                                    <tr class="hover:bg-gray-50/80">
-                                        <td class="py-3 px-4 text-right text-navy">أ. سارة علي</td>
-                                        <td class="p-1.5"><span class="block bg-amber/20 text-navy py-1 rounded-md">مسائي</span></td>
-                                        <td class="p-1.5"><span class="block bg-gray-100 text-gray-500 py-1 rounded-md">راحة</span></td>
-                                        <td class="p-1.5"><span class="block bg-teal/15 text-teal py-1 rounded-md">صباحي</span></td>
-                                        <td class="p-1.5"><span class="block bg-teal/15 text-teal py-1 rounded-md">صباحي</span></td>
-                                        <td class="p-1.5"><span class="block bg-navy/10 text-navy py-1 rounded-md">لونج L</span></td>
-                                        <td class="p-1.5"><span class="block bg-gray-100 text-gray-500 py-1 rounded-md">راحة</span></td>
-                                        <td class="py-3 px-3 font-en text-teal font-bold">42h</td>
-                                    </tr>
-                                    <tr class="hover:bg-gray-50/80">
-                                        <td class="py-3 px-4 text-right text-navy">أ. محمد حسن</td>
-                                        <td class="p-1.5"><span class="block bg-navy/10 text-navy py-1 rounded-md">لونج L</span></td>
-                                        <td class="p-1.5"><span class="block bg-gray-100 text-gray-500 py-1 rounded-md">راحة</span></td>
-                                        <td class="p-1.5"><span class="block bg-amber/20 text-navy py-1 rounded-md">مسائي</span></td>
-                                        <td class="p-1.5"><span class="block bg-navy/10 text-navy py-1 rounded-md">لونج L</span></td>
-                                        <td class="p-1.5"><span class="block bg-gray-100 text-gray-500 py-1 rounded-md">راحة</span></td>
-                                        <td class="p-1.5"><span class="block bg-red-100 text-red-600 border border-red-200 py-1 rounded-md">تعارض!</span></td>
-                                        <td class="py-3 px-3 font-en text-teal font-bold">48h</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+                        <!-- App Content Preview -->
+<div class="bg-white rounded-xl sm:rounded-2xl overflow-hidden mt-2 relative group cursor-pointer" onclick="openLightbox(0)">
+    <img src="./screenshots/generated-roster.png" alt="الجدول الشهري المتكامل بالألوان في Rosteva" class="w-full h-auto block transition duration-500 group-hover:scale-[1.01]">
+    <div class="absolute inset-0 bg-navy/0 group-hover:bg-navy/20 transition flex items-center justify-center">
+        <span class="opacity-0 group-hover:opacity-100 transition bg-navy/90 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-lg">
+            🔍 اضغط لتكبير الصورة
+        </span>
+    </div>
+</div>
     </header>
 
     <!-- Impact Stats Bar -->
@@ -285,7 +242,182 @@
             </div>
         </div>
     </section>
+<!-- Interactive Screenshots Gallery -->
+<section id="screenshots" class="py-24 bg-white border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-teal font-bold text-sm tracking-wider">لقطات حقيقية من الإصدار v1.0.1</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-navy mt-2 mb-3">جولة داخل برنامج Rosteva</h2>
+            <p class="text-gray-600">اضغط على أي صورة لتكبيرها ومشاهدة تفاصيل الواجهة والتقارير بوضوح.</p>
+        </div>
 
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12" id="gallery-tabs">
+            <button onclick="filterGallery('all', this)" class="gallery-tab bg-navy text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition">الكل (8)</button>
+            <button onclick="filterGallery('roster', this)" class="gallery-tab bg-softgray text-gray-600 hover:bg-gray-200 px-5 py-2.5 rounded-xl text-sm font-semibold transition">الروستر والفريق</button>
+            <button onclick="filterGallery('stats', this)" class="gallery-tab bg-softgray text-gray-600 hover:bg-gray-200 px-5 py-2.5 rounded-xl text-sm font-semibold transition">القواعد والإحصائيات</button>
+            <button onclick="filterGallery('export', this)" class="gallery-tab bg-softgray text-gray-600 hover:bg-gray-200 px-5 py-2.5 rounded-xl text-sm font-semibold transition">الطباعة والتصدير</button>
+            <button onclick="filterGallery('settings', this)" class="gallery-tab bg-softgray text-gray-600 hover:bg-gray-200 px-5 py-2.5 rounded-xl text-sm font-semibold transition">الإعدادات</button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" id="gallery-grid"></div>
+    </div>
+</section>
+
+<!-- Lightbox Modal -->
+<div id="lightbox" class="fixed inset-0 z-[100] bg-navyDark/95 backdrop-blur-md hidden flex-col items-center justify-center p-4 sm:p-8" onclick="closeLightbox(event)">
+    <button onclick="closeLightbox(event, true)" class="absolute top-5 left-5 bg-white/10 hover:bg-white/20 text-white w-11 h-11 rounded-full flex items-center justify-center text-2xl transition" aria-label="إغلاق">&times;</button>
+    
+    <div class="max-w-6xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+        <div class="relative w-full flex items-center justify-center">
+            <button onclick="navigateLightbox(-1)" class="absolute right-2 sm:-right-12 bg-white/15 hover:bg-teal text-white w-11 h-11 rounded-full flex items-center justify-center text-xl font-bold transition shadow-lg" aria-label="السابق">&#10094;</button>
+            <img id="lightbox-img" src="" alt="" class="max-h-[72vh] w-auto max-w-full rounded-2xl shadow-2xl border border-white/10">
+            <button onclick="navigateLightbox(1)" class="absolute left-2 sm:-left-12 bg-white/15 hover:bg-teal text-white w-11 h-11 rounded-full flex items-center justify-center text-xl font-bold transition shadow-lg" aria-label="التالي">&#10095;</button>
+        </div>
+        <div class="mt-5 text-center max-w-3xl">
+            <span id="lightbox-badge" class="inline-block bg-teal/20 text-tealLight text-xs font-bold px-3 py-1 rounded-full mb-2"></span>
+            <h3 id="lightbox-title" class="text-white text-xl sm:text-2xl font-bold mb-1.5"></h3>
+            <p id="lightbox-desc" class="text-gray-300 text-sm sm:text-base leading-relaxed"></p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const screenshotsData = [
+        {
+            src: './screenshots/generated-roster.png',
+            title: 'الجدول الشهري المتكامل بالألوان',
+            desc: 'جدول ورديات مكتمل وموزّع بوضوح بألوان تميّز كل شيفت وأيام بدل الراحة المرتبطة بتاريخ استحقاقها، مع إجمالي ساعات كل ممرض وتغطية 100% بصفر عجز.',
+            category: 'roster',
+            badge: 'الروستر والورديات'
+        },
+        {
+            src: './screenshots/nurse-side-window.png',
+            title: 'بطاقة متابعة الممرض التفصيلية',
+            desc: 'اعرض ساعات كل ممرض أسبوعياً وشهرياً ورصيد بدل الراحات المتبقي بدقة لحظية، ونفّذ إجراءات فورية كالتبديل مع زميل أو طباعة جدوله الفردي بضغطة زر.',
+            category: 'roster',
+            badge: 'إدارة الفريق'
+        },
+        {
+            src: './screenshots/exported-pdf01.png',
+            title: 'كشف PDF رسمي جاهز للطباعة',
+            desc: 'اطبع جدول النوبتجيات الشهري بتصميم عربي رسمي يضم دليل الرموز بالألوان وإجماليات التغطية اليومية وخانات اعتماد مشرف القسم ومدير التمريض ومدير المستشفى.',
+            category: 'export',
+            badge: 'الطباعة والتصدير'
+        },
+        {
+            src: './screenshots/statistics-tab.png',
+            title: 'إحصائيات وعدالة توزيع العبء',
+            desc: 'قِس عدالة توزيع الساعات واللونج والسهر وعمل الجمعة بين جميع أفراد الفريق في لوحة واحدة شفافة، ونفّذ تسوية أو ترحيل رصيد الراحات بضغطة زر.',
+            category: 'stats',
+            badge: 'القواعد والإحصائيات'
+        },
+        {
+            src: './screenshots/exported-ExcelSheet01.png',
+            title: 'ملف Excel منسّق بثلاث أوراق',
+            desc: 'احصل على ملف إكسل جاهز ومصمّم تلقائياً يضم الجدول المجمع وإحصائيات الموظفين والتغطية اليومية بألوان واضحة ومجاميع دقيقة للمشاركة الفورية مع الإدارة.',
+            category: 'export',
+            badge: 'الطباعة والتصدير'
+        },
+        {
+            src: './screenshots/more-advanced-rules.png',
+            title: 'تخصيص متطلبات التغطية اليومية',
+            desc: 'حدّد العدد المطلوب من الممرضين لكل وردية في الأيام العادية وأيام الجمعة، وأضف استثناءات لتواريخ محددة كالإجازات الرسمية أو أيام الضغط دون عجز.',
+            category: 'stats',
+            badge: 'القواعد والإحصائيات'
+        },
+        {
+            src: './screenshots/settings-tab.png',
+            title: 'إعدادات الأقسام وأنواع الشيفتات',
+            desc: 'خصّص اسم المستشفى وأدر عدة أقسام مستقلة مع أرشفة آمنة وترقيم مرن، وعدّل أنواع الورديات وساعاتها ورصيد الراحة المستحق لتتوافق مع لائحة مستشفاك.',
+            category: 'settings',
+            badge: 'الإعدادات'
+        },
+        {
+            src: './screenshots/export-import-backups.png',
+            title: 'تصدير التقارير والنسخ الاحتياطي',
+            desc: 'صدّر جدول الشهر بصيغة PDF أو Excel بضغطة واحدة، واحفظ نسخاً احتياطية آمنة (.nrb) لقسم واحد أو لكل الأقسام وانقلها بين الأجهزة بسهولة تامة.',
+            category: 'export',
+            badge: 'الطباعة والتصدير'
+        }
+    ];
+
+    let currentIndex = 0;
+
+    function renderGallery(filter = 'all') {
+        const grid = document.getElementById('gallery-grid');
+        grid.innerHTML = '';
+        screenshotsData.forEach((item, index) => {
+            if (filter !== 'all' && item.category !== filter) return;
+            grid.innerHTML += `
+                <div onclick="openLightbox(${index})" class="group bg-softgray rounded-2xl border border-gray-200 overflow-hidden hover:border-teal/60 hover:shadow-lg transition cursor-pointer flex flex-col">
+                    <div class="relative aspect-[16/10] bg-gray-100 overflow-hidden">
+                        <img src="${item.src}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-navy/0 group-hover:bg-navy/30 transition flex items-center justify-center">
+                            <span class="opacity-0 group-hover:opacity-100 transition bg-white text-navy text-xs font-bold px-3.5 py-1.5 rounded-full shadow">🔍 تكبير</span>
+                        </div>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col">
+                        <span class="text-[11px] font-bold text-teal mb-1">${item.badge}</span>
+                        <h3 class="font-bold text-navy text-base mb-1.5 group-hover:text-teal transition">${item.title}</h3>
+                        <p class="text-gray-600 text-xs leading-relaxed line-clamp-3">${item.desc}</p>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function filterGallery(category, btn) {
+        document.querySelectorAll('.gallery-tab').forEach(b => {
+            b.className = 'gallery-tab bg-softgray text-gray-600 hover:bg-gray-200 px-5 py-2.5 rounded-xl text-sm font-semibold transition';
+        });
+        btn.className = 'gallery-tab bg-navy text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition';
+        renderGallery(category);
+    }
+
+    function openLightbox(index) {
+        currentIndex = index;
+        updateLightbox();
+        const lb = document.getElementById('lightbox');
+        lb.classList.remove('hidden');
+        lb.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function updateLightbox() {
+        const item = screenshotsData[currentIndex];
+        document.getElementById('lightbox-img').src = item.src;
+        document.getElementById('lightbox-img').alt = item.title;
+        document.getElementById('lightbox-badge').textContent = item.badge;
+        document.getElementById('lightbox-title').textContent = item.title;
+        document.getElementById('lightbox-desc').textContent = item.desc;
+    }
+
+    function navigateLightbox(dir) {
+        currentIndex = (currentIndex + dir + screenshotsData.length) % screenshotsData.length;
+        updateLightbox();
+    }
+
+    function closeLightbox(e, force = false) {
+        if (force || e.target.id === 'lightbox') {
+            const lb = document.getElementById('lightbox');
+            lb.classList.add('hidden');
+            lb.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+    }
+
+    document.addEventListener('keydown', (e) => {
+        const lb = document.getElementById('lightbox');
+        if (lb.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox(e, true);
+        if (e.key === 'ArrowLeft') navigateLightbox(1);
+        if (e.key === 'ArrowRight') navigateLightbox(-1);
+    });
+
+    renderGallery();
+</script>
     <!-- How It Works -->
     <section id="how-it-works" class="py-20 bg-white border-y border-gray-200">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">

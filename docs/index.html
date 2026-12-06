@@ -73,7 +73,7 @@
                 <a href="https://wa.me/201002686720?text=السلام%20عليكم،%20أريد%20الاستفسار%20عن%20برنامج%20Rosteva" target="_blank" class="hidden sm:inline-flex text-sm font-semibold text-navy hover:text-teal px-3 py-2 transition">
                     الدعم الفني
                 </a>
-                <a href="#download" class="bg-teal hover:bg-[#127370] text-white text-sm font-bold px-5 py-2.5 rounded-xl transition shadow-md shadow-teal/20">
+                <a href="https://github.com/automatechio/rosteva-releases/releases/latest" data-rosteva-download class="bg-teal hover:bg-[#127370] text-white text-sm font-bold px-5 py-2.5 rounded-xl transition shadow-md shadow-teal/20">
                     تحميل مجاني
                 </a>
             </div>
@@ -90,7 +90,7 @@
             <div class="text-center max-w-4xl mx-auto">
                 <div class="inline-flex items-center gap-2 bg-white border border-teal/20 shadow-sm text-teal px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-6">
                     <span class="w-2 h-2 rounded-full bg-teal animate-ping"></span>
-                    الإصدار <span data-rosteva-version class="font-en">v1.0.1</span> جاهز الآن لنظام ويندوز (Windows)
+                    الإصدار <span data-rosteva-version class="font-en">v1.0.2</span> جاهز الآن لنظام ويندوز (Windows)
                 </div>
 
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-navy leading-[1.2] mb-6">
@@ -131,7 +131,7 @@
                             <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
                             <span class="w-3 h-3 rounded-full bg-amber/80"></span>
                             <span class="w-3 h-3 rounded-full bg-tealLight/80"></span>
-                            <span class="mr-3 font-en font-semibold text-gray-300">Rosteva <span data-rosteva-version>v1.0.1</span> — روستر قسم العمليات (ديسمبر 2026)</span>
+                            <span class="mr-3 font-en font-semibold text-gray-300">Rosteva <span data-rosteva-version>v1.0.2</span> — روستر قسم العمليات (ديسمبر 2026)</span>
                         </div>
                         <div class="hidden sm:flex items-center gap-2">
                             <span class="bg-teal/20 text-tealLight px-2.5 py-0.5 rounded-md font-semibold">أوفلاين ✓</span>
@@ -251,7 +251,7 @@
 <section id="screenshots" class="py-24 bg-white border-t border-gray-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-10">
-            <span class="text-teal font-bold text-sm tracking-wider">لقطات حقيقية من الإصدار <span data-rosteva-version class="font-en">v1.0.1</span></span>
+            <span class="text-teal font-bold text-sm tracking-wider">لقطات حقيقية من الإصدار <span data-rosteva-version class="font-en">v1.0.2</span></span>
             <h2 class="text-3xl sm:text-4xl font-bold text-navy mt-2 mb-3">جولة داخل برنامج Rosteva</h2>
             <p class="text-gray-600">اضغط على أي صورة لتكبيرها ومشاهدة تفاصيل الواجهة والتقارير بوضوح.</p>
         </div>
@@ -533,7 +533,7 @@
             <p class="text-gray-300 text-lg mb-8">14 يوم تجربة مجانية كاملة — بدون أي التزام.</p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
                <a href="https://github.com/automatechio/rosteva-releases/releases/latest" data-rosteva-download class="w-full sm:w-auto bg-teal hover:bg-tealLight text-white font-bold text-lg px-9 py-4 rounded-2xl shadow-xl transition">
-    تحميل Rosteva <span data-rosteva-version class="font-en">v1.0.1</span> لويندوز
+    تحميل Rosteva <span data-rosteva-version class="font-en">v1.0.2</span> لويندوز
 </a>
                 <a href="https://wa.me/201002686720?text=السلام%20عليكم،%20أريد%20تفعيل%20أو%20الاستفسار%20عن%20Rosteva" target="_blank" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-lg px-8 py-4 rounded-2xl transition">
                     تواصل عبر واتساب
@@ -564,16 +564,38 @@
 <script>
     (async function syncRostevaRelease() {
         const FALLBACK_URL = 'https://github.com/automatechio/rosteva-releases/releases/latest';
+        const REMOTE_MANIFEST_URL = 'https://raw.githubusercontent.com/automatechio/rosteva-releases/main/update.json';
+
+        async function fetchManifest() {
+            const bust = Date.now();
+            const candidates = [
+                `./update.json?t=${bust}`,
+                `${REMOTE_MANIFEST_URL}?t=${bust}`,
+            ];
+            let lastError = null;
+            for (const url of candidates) {
+                try {
+                    const res = await fetch(url, { cache: 'no-store' });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    return await res.json();
+                } catch (err) {
+                    lastError = err;
+                }
+            }
+            throw lastError || new Error('Failed to load update.json');
+        }
 
         try {
-            const res = await fetch('./update.json?t=' + Date.now(), { cache: 'no-store' });
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            const data = await res.json();
+            const data = await fetchManifest();
 
             if (data.version) {
-                const versionText = data.version.startsWith('v') ? data.version : 'v' + data.version;
+                const rawVersion = String(data.version).replace(/^v/i, '');
+                const versionText = 'v' + rawVersion;
                 document.querySelectorAll('[data-rosteva-version]').forEach(el => {
                     el.textContent = versionText;
+                });
+                document.querySelectorAll('[data-rosteva-version-raw]').forEach(el => {
+                    el.textContent = rawVersion;
                 });
             }
 
@@ -606,6 +628,6 @@
             });
         }
     })();
-</script>                    
+</script>
 </body>
 </html>

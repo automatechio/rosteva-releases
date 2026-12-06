@@ -90,7 +90,7 @@
             <div class="text-center max-w-4xl mx-auto">
                 <div class="inline-flex items-center gap-2 bg-white border border-teal/20 shadow-sm text-teal px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-6">
                     <span class="w-2 h-2 rounded-full bg-teal animate-ping"></span>
-                    الإصدار v1.0.1 جاهز الآن لنظام ويندوز (Windows)
+                    الإصدار <span data-rosteva-version class="font-en">v1.0.1</span> جاهز الآن لنظام ويندوز (Windows)
                 </div>
 
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-navy leading-[1.2] mb-6">
@@ -104,7 +104,7 @@
 
                 <!-- Buttons -->
                 <div id="download" class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-5">
-                    <a href="https://github.com/automatechio/rosteva-releases/releases/download/v1.0.1/Rosteva_Setup_1.0.1.exeL" class="w-full sm:w-auto flex items-center justify-center gap-3 bg-navy hover:bg-navyDark text-white font-bold text-lg px-8 py-4 rounded-2xl shadow-xl shadow-navy/25 transition transform hover:-translate-y-1">
+                  <a href="https://github.com/automatechio/rosteva-releases/releases/latest" data-rosteva-download class="w-full sm:w-auto flex items-center justify-center gap-3 bg-navy hover:bg-navyDark text-white font-bold text-lg px-8 py-4 rounded-2xl shadow-xl shadow-navy/25 transition transform hover:-translate-y-1">
                         <svg class="w-6 h-6 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                         حمّل النسخة التجريبية (14 يوم مجاناً)
                     </a>
@@ -113,8 +113,13 @@
                     </a>
                 </div>
                 <p class="text-xs sm:text-sm text-gray-500 mb-14">
-                    يعمل على Windows 10 / 11 (64-bit) &bull; بدون اشتراك شهري إجباري &bull; بياناتك تبقى على جهازك فقط
-                </p>
+    يعمل على Windows 10 / 11 (64-bit)
+    <span id="rosteva-release-meta" class="hidden">
+        &bull; الحجم: <strong data-rosteva-size class="text-navy"></strong>
+        &bull; تاريخ الإصدار: <strong data-rosteva-date class="font-en text-navy"></strong>
+    </span>
+    &bull; بياناتك تبقى على جهازك فقط
+</p>
             </div>
 
             <!-- Interactive-Style Desktop App Mockup -->
@@ -126,7 +131,7 @@
                             <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
                             <span class="w-3 h-3 rounded-full bg-amber/80"></span>
                             <span class="w-3 h-3 rounded-full bg-tealLight/80"></span>
-                            <span class="mr-3 font-en font-semibold text-gray-300">Rosteva v1.0.1 — روستر قسم العمليات (ديسمبر 2026)</span>
+                            <span class="mr-3 font-en font-semibold text-gray-300">Rosteva <span data-rosteva-version>v1.0.1</span> — روستر قسم العمليات (ديسمبر 2026)</span>
                         </div>
                         <div class="hidden sm:flex items-center gap-2">
                             <span class="bg-teal/20 text-tealLight px-2.5 py-0.5 rounded-md font-semibold">أوفلاين ✓</span>
@@ -246,7 +251,7 @@
 <section id="screenshots" class="py-24 bg-white border-t border-gray-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-10">
-            <span class="text-teal font-bold text-sm tracking-wider">لقطات حقيقية من الإصدار v1.0.1</span>
+            <span class="text-teal font-bold text-sm tracking-wider">لقطات حقيقية من الإصدار <span data-rosteva-version class="font-en">v1.0.1</span></span>
             <h2 class="text-3xl sm:text-4xl font-bold text-navy mt-2 mb-3">جولة داخل برنامج Rosteva</h2>
             <p class="text-gray-600">اضغط على أي صورة لتكبيرها ومشاهدة تفاصيل الواجهة والتقارير بوضوح.</p>
         </div>
@@ -527,9 +532,9 @@
             <h2 class="text-3xl sm:text-4xl font-bold mb-4">جرّب Rosteva اليوم وارتاح من عذاب الروستر</h2>
             <p class="text-gray-300 text-lg mb-8">14 يوم تجربة مجانية كاملة — بدون أي التزام.</p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="https://github.com/automatechio/rosteva-releases/releases/download/v1.0.1/Rosteva_Setup_1.0.1.exe" class="w-full sm:w-auto bg-teal hover:bg-tealLight text-white font-bold text-lg px-9 py-4 rounded-2xl shadow-xl transition">
-                    تحميل Rosteva v1.0.1 لويندوز
-                </a>
+               <a href="https://github.com/automatechio/rosteva-releases/releases/latest" data-rosteva-download class="w-full sm:w-auto bg-teal hover:bg-tealLight text-white font-bold text-lg px-9 py-4 rounded-2xl shadow-xl transition">
+    تحميل Rosteva <span data-rosteva-version class="font-en">v1.0.1</span> لويندوز
+</a>
                 <a href="https://wa.me/201002686720?text=السلام%20عليكم،%20أريد%20تفعيل%20أو%20الاستفسار%20عن%20Rosteva" target="_blank" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-lg px-8 py-4 rounded-2xl transition">
                     تواصل عبر واتساب
                 </a>
@@ -556,5 +561,51 @@
         <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
     </a>
 
+<script>
+    (async function syncRostevaRelease() {
+        const FALLBACK_URL = 'https://github.com/automatechio/rosteva-releases/releases/latest';
+
+        try {
+            const res = await fetch('./update.json?t=' + Date.now(), { cache: 'no-store' });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
+
+            if (data.version) {
+                const versionText = data.version.startsWith('v') ? data.version : 'v' + data.version;
+                document.querySelectorAll('[data-rosteva-version]').forEach(el => {
+                    el.textContent = versionText;
+                });
+            }
+
+            const downloadUrl = data.downloadUrl || FALLBACK_URL;
+            document.querySelectorAll('[data-rosteva-download]').forEach(el => {
+                el.setAttribute('href', downloadUrl);
+            });
+
+            if (typeof data.fileSizeBytes === 'number' && data.fileSizeBytes > 0) {
+                const sizeMB = (data.fileSizeBytes / (1024 * 1024)).toFixed(1);
+                document.querySelectorAll('[data-rosteva-size]').forEach(el => {
+                    el.textContent = `${sizeMB} ميجابايت`;
+                });
+            }
+
+            if (data.releaseDate) {
+                document.querySelectorAll('[data-rosteva-date]').forEach(el => {
+                    el.textContent = data.releaseDate;
+                });
+            }
+
+            const metaEl = document.getElementById('rosteva-release-meta');
+            if (metaEl && (data.fileSizeBytes || data.releaseDate)) {
+                metaEl.classList.remove('hidden');
+            }
+        } catch (err) {
+            console.warn('Could not load update.json, using fallback release URL:', err);
+            document.querySelectorAll('[data-rosteva-download]').forEach(el => {
+                el.setAttribute('href', FALLBACK_URL);
+            });
+        }
+    })();
+</script>                    
 </body>
 </html>

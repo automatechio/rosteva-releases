@@ -1,11 +1,12 @@
 {
-    "version":  "1.0.2",
+    "version":  "1.0.3",
     "releaseDate":  "2026-12-06",
     "notes":  [
-                  "إعادة تشغيل التطبيق تلقائياً فور اكتمال التحديث دون خطوات إضافية.",
-                  "تسريع فحص التحديثات فور صدورها وتحسين أمان حفظ البيانات."
+                  "إصلاح تواريخ بدل الراحة في التوليد التلقائي وإضافة خيار صرف راحات الشهر السابق أولاً.",
+                  "إضافة منتقي الشهر والسنة التفاعلي وزر التبديل بين وضع التعديل والعرض فقط.",
+                  "تفعيل المعاينة التلقائية الفورية في الاقتراح التلقائي وفحص التحديثات الهادئ يومياً."
               ],
-    "downloadUrl":  "https://github.com/automatechio/rosteva-releases/releases/download/v1.0.2/Rosteva_Setup_1.0.2.exe",
-    "sha256":  "443fe193c635f9a095312797c29f389cb88afeb2395d3e73d4ae760ee7269819",
-    "fileSizeBytes":  12042251
+    "downloadUrl":  "https://github.com/automatechio/rosteva-releases/releases/download/v1.0.3/Rosteva_Setup_1.0.3.exe",
+    "sha256":  "6f8a525544c5b09122af3e3c81f84cb2b8c72fc0b572c021d9a94f030149607f",
+    "fileSizeBytes":  12051723
 }

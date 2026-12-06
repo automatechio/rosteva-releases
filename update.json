@@ -1,11 +1,11 @@
 {
-    "version":  "1.0.1",
-    "releaseDate":  "2026-12-03",
+    "version":  "1.0.2",
+    "releaseDate":  "2026-12-06",
     "notes":  [
-                  "إصلاح فتح روابط واتساب والبريد الإلكتروني على ويندوز وإضافة خيار فتح Gmail في المتصفح.",
-                  "تحسين عرض مدة الترخيص وتواريخ البداية والانتهاء."
+                  "إعادة تشغيل التطبيق تلقائياً فور اكتمال التحديث دون خطوات إضافية.",
+                  "تسريع فحص التحديثات فور صدورها وتحسين أمان حفظ البيانات."
               ],
-    "downloadUrl":  "https://github.com/automatechio/rosteva-releases/releases/download/v1.0.1/Rosteva_Setup_1.0.1.exe",
-    "sha256":  "b28504e2804fca2399795252e16bfc096084c31dfbe77ffac07e6136a1ca78f7",
-    "fileSizeBytes":  12037052
+    "downloadUrl":  "https://github.com/automatechio/rosteva-releases/releases/download/v1.0.2/Rosteva_Setup_1.0.2.exe",
+    "sha256":  "443fe193c635f9a095312797c29f389cb88afeb2395d3e73d4ae760ee7269819",
+    "fileSizeBytes":  12042251
 }

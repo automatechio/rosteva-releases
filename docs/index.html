@@ -156,7 +156,7 @@
                         <!-- Roster Table Preview -->
                         <!-- App Content Preview -->
 <div class="bg-white rounded-xl sm:rounded-2xl overflow-hidden mt-2 relative group cursor-pointer" onclick="openLightbox(0)">
-    <img src="./screenshots/generated-roster.png" alt="الجدول الشهري المتكامل بالألوان في Rosteva" class="w-full h-auto block transition duration-500 group-hover:scale-[1.01]">
+    <img src="./screenshots/01_generated_roster.png" alt="الجدول الشهري المتكامل بالألوان في Rosteva" class="w-full h-auto block transition duration-500 group-hover:scale-[1.01]">
     <div class="absolute inset-0 bg-navy/0 group-hover:bg-navy/20 transition flex items-center justify-center">
         <span class="opacity-0 group-hover:opacity-100 transition bg-navy/90 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-lg">
             🔍 اضغط لتكبير الصورة
@@ -258,7 +258,7 @@
 
         <!-- Filter Tabs -->
         <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12" id="gallery-tabs">
-            <button onclick="filterGallery('all', this)" class="gallery-tab bg-navy text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition">الكل (8)</button>
+            <button onclick="filterGallery('all', this)" class="gallery-tab bg-navy text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition">الكل (9)</button>
             <button onclick="filterGallery('roster', this)" class="gallery-tab bg-softgray text-gray-600 hover:bg-gray-200 px-5 py-2.5 rounded-xl text-sm font-semibold transition">الروستر والفريق</button>
             <button onclick="filterGallery('stats', this)" class="gallery-tab bg-softgray text-gray-600 hover:bg-gray-200 px-5 py-2.5 rounded-xl text-sm font-semibold transition">القواعد والإحصائيات</button>
             <button onclick="filterGallery('export', this)" class="gallery-tab bg-softgray text-gray-600 hover:bg-gray-200 px-5 py-2.5 rounded-xl text-sm font-semibold transition">الطباعة والتصدير</button>
@@ -291,18 +291,25 @@
 <script>
     const screenshotsData = [
         {
-            src: './screenshots/generated-roster.png',
+            src: './screenshots/01_generated_roster.png',
             title: 'الجدول الشهري المتكامل بالألوان',
             desc: 'جدول ورديات مكتمل وموزّع بوضوح بألوان تميّز كل شيفت وأيام بدل الراحة المرتبطة بتاريخ استحقاقها، مع إجمالي ساعات كل ممرض وتغطية 100% بصفر عجز.',
             category: 'roster',
             badge: 'الروستر والورديات'
         },
         {
-            src: './screenshots/nurse-side-window.png',
+            src: './screenshots/02_nurse_inspector_panel.png',
             title: 'بطاقة متابعة الممرض التفصيلية',
-            desc: 'اعرض ساعات كل ممرض أسبوعياً وشهرياً ورصيد بدل الراحات المتبقي بدقة لحظية، ونفّذ إجراءات فورية كالتبديل مع زميل أو طباعة جدوله الفردي بضغطة زر.',
+            desc: 'اعرض ساعات كل ممرض أسبوعياً وشهرياً ورصيد بدل الراحات القابل للاستخدام ورصيد التسوية المالية، ونفّذ إجراءات فورية كالتبديل أو طباعة جدوله الفردي بضغطة زر.',
             category: 'roster',
             badge: 'إدارة الفريق'
+        },
+        {
+            src: './screenshots/04_auto_generate_dialog.png',
+            title: 'الاقتراح التلقائي والمعاينة الفورية',
+            desc: 'معاينة فورية حية لملء الشهر بالكامل بصفر خلايا فارغة مع أولوية صرف الراحات المرحّلة وضمان تحقيق ساعات كل ممرض بعدالة.',
+            category: 'roster',
+            badge: 'الروستر والورديات'
         },
         {
             src: './screenshots/exported-pdf01.png',
@@ -312,7 +319,7 @@
             badge: 'الطباعة والتصدير'
         },
         {
-            src: './screenshots/statistics-tab.png',
+            src: './screenshots/08_statistics_fairness.png',
             title: 'إحصائيات وعدالة توزيع العبء',
             desc: 'قِس عدالة توزيع الساعات واللونج والسهر وعمل الجمعة بين جميع أفراد الفريق في لوحة واحدة شفافة، ونفّذ تسوية أو ترحيل رصيد الراحات بضغطة زر.',
             category: 'stats',
@@ -326,21 +333,21 @@
             badge: 'الطباعة والتصدير'
         },
         {
-            src: './screenshots/more-advanced-rules.png',
-            title: 'تخصيص متطلبات التغطية اليومية',
-            desc: 'حدّد العدد المطلوب من الممرضين لكل وردية في الأيام العادية وأيام الجمعة، وأضف استثناءات لتواريخ محددة كالإجازات الرسمية أو أيام الضغط دون عجز.',
+            src: './screenshots/12_settings_coverage_and_settlement.png',
+            title: 'تخصيص التغطية والتسوية المالية',
+            desc: 'حدّد متطلبات كل شيفت يومياً مع استثناءات التواريخ المحددة، واضبط قيمة بدل الراحة المالي والعملة لصرف الراحات الأقدم من الشهر السابق بوضوح.',
             category: 'stats',
             badge: 'القواعد والإحصائيات'
         },
         {
-            src: './screenshots/settings-tab.png',
+            src: './screenshots/11_settings_departments_shifts.png',
             title: 'إعدادات الأقسام وأنواع الشيفتات',
             desc: 'خصّص اسم المستشفى وأدر عدة أقسام مستقلة مع أرشفة آمنة وترقيم مرن، وعدّل أنواع الورديات وساعاتها ورصيد الراحة المستحق لتتوافق مع لائحة مستشفاك.',
             category: 'settings',
             badge: 'الإعدادات'
         },
         {
-            src: './screenshots/export-import-backups.png',
+            src: './screenshots/10_export_backup_dialog.png',
             title: 'تصدير التقارير والنسخ الاحتياطي',
             desc: 'صدّر جدول الشهر بصيغة PDF أو Excel بضغطة واحدة، واحفظ نسخاً احتياطية آمنة (.nrb) لقسم واحد أو لكل الأقسام وانقلها بين الأجهزة بسهولة تامة.',
             category: 'export',

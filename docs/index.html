@@ -7,12 +7,12 @@
     <title>Rosteva | برنامج إدارة جداول وروستر التمريض</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='14' width='48' height='42' rx='10' fill='%23FFFFFF' stroke='%23172D46' stroke-width='4.5'/%3E%3Cpath d='M10 24C10 18.5 14.5 16 20 16H44C49.5 16 54 18.5 54 24V27H10V24Z' fill='%23168C88'/%3E%3Cline x1='8' y1='27' x2='56' y2='27' stroke='%23172D46' stroke-width='3.5'/%3E%3Crect x='19' y='7' width='6' height='13' rx='3' fill='%23172D46' stroke='%23FFFFFF' stroke-width='2'/%3E%3Crect x='39' y='7' width='6' height='13' rx='3' fill='%23172D46' stroke='%23FFFFFF' stroke-width='2'/%3E%3Crect x='16' y='33' width='21' height='4.5' rx='2.25' fill='%23168C88'/%3E%3Crect x='27' y='40.5' width='21' height='4.5' rx='2.25' fill='%23E6A65D'/%3E%3Crect x='16' y='48' width='21' height='4.5' rx='2.25' fill='%23168C88'/%3E%3C/svg%3E">
     <meta name="description" content="Rosteva هو برنامج ديسكتوب يعمل بدون إنترنت لمساعدة مشرفي التمريض على إعداد جداول الورديات والراحات والتقارير بدقة وفي ربع الوقت.">
-    
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
-    
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -41,47 +41,103 @@
             background-image: radial-gradient(rgba(22, 140, 136, 0.12) 1px, transparent 1px);
             background-size: 28px 28px;
         }
-        details > summary { list-style: none; }
-        details > summary::-webkit-details-marker { display: none; }
-        details[open] summary svg { transform: rotate(180deg); }
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        [data-reveal].is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .faq-panel {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .faq-item[data-open="true"] .faq-panel {
+            grid-template-rows: 1fr;
+        }
+        .faq-panel-inner {
+            overflow: hidden;
+        }
+        .faq-chevron {
+            transition: transform 0.25s ease;
+        }
+        .faq-item[data-open="true"] .faq-chevron {
+            transform: rotate(180deg);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            [data-reveal] {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+            .faq-panel, .faq-chevron {
+                transition: none;
+            }
+        }
     </style>
 </head>
 <body class="bg-softgray text-navy font-sans antialiased selection:bg-teal selection:text-white overflow-x-hidden">
 
     <!-- Navbar -->
-    <nav class="bg-white/85 backdrop-blur-lg sticky top-0 z-50 border-b border-gray-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <nav class="bg-white/90 backdrop-blur-lg sticky top-0 z-50 border-b border-gray-200/80">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
             <!-- Logo -->
-            <a href="#" class="flex items-center gap-3 group">
-                <img src="./icon.png" alt="Rosteva Logo" class="w-11 h-11 rounded-xl object-contain group-hover:scale-105 transition">
-                <div>
-                    <span class="font-en font-extrabold text-2xl tracking-tight text-navy block leading-none">Rosteva</span>
-                    <span class="text-[11px] font-semibold text-teal tracking-wide">إدارة جداول التمريض</span>
+            <a href="#" class="flex items-center gap-3 shrink-0 group ps-1">
+                <img src="./icon.png" alt="Rosteva Logo" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl object-contain shrink-0 group-hover:scale-105 transition">
+                <div class="min-w-0">
+                    <span class="font-en font-extrabold text-xl sm:text-2xl tracking-tight text-navy block leading-none">Rosteva</span>
+                    <span class="text-[11px] font-semibold text-teal tracking-wide whitespace-nowrap">إدارة جداول التمريض</span>
                 </div>
             </a>
 
-            <!-- Nav Links -->
+            <!-- Desktop Nav Links -->
             <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-gray-600">
                 <a href="#features" class="hover:text-teal transition">المميزات</a>
+                <a href="#screenshots" class="hover:text-teal transition">جولة بالصور</a>
                 <a href="#how-it-works" class="hover:text-teal transition">كيف يعمل؟</a>
                 <a href="#comparison" class="hover:text-teal transition">المقارنة</a>
                 <a href="#faq" class="hover:text-teal transition">الأسئلة الشائعة</a>
             </div>
 
-            <!-- CTA -->
-            <div class="flex items-center gap-3">
-                <a href="https://wa.me/201002686720?text=السلام%20عليكم،%20أريد%20الاستفسار%20عن%20برنامج%20Rosteva" target="_blank" class="hidden sm:inline-flex text-sm font-semibold text-navy hover:text-teal px-3 py-2 transition">
+            <!-- CTA + Mobile Toggle -->
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <a href="https://wa.me/201002686720?text=السلام%20عليكم،%20أريد%20الاستفسار%20عن%20برنامج%20Rosteva" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-teal px-3 py-2 transition">
                     الدعم الفني
                 </a>
-                <a href="https://github.com/automatechio/rosteva-releases/releases/latest" data-rosteva-download class="bg-teal hover:bg-[#127370] text-white text-sm font-bold px-5 py-2.5 rounded-xl transition shadow-md shadow-teal/20">
-                    تحميل مجاني
+                <a href="https://github.com/automatechio/rosteva-releases/releases/latest" data-rosteva-download class="inline-flex items-center gap-2 bg-teal hover:bg-[#127370] text-white text-xs sm:text-sm font-bold px-4 sm:px-5 py-2.5 rounded-xl transition shadow-md shadow-teal/20 whitespace-nowrap">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"></path></svg>
+                    <span>تحميل مجاني</span>
+                </a>
+                <button id="mobile-menu-toggle" type="button" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-menu" aria-label="فتح القائمة" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-gray-200 bg-white text-navy hover:border-teal/50 hover:text-teal transition">
+                    <svg id="mobile-menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    <svg id="mobile-menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-gray-200 bg-white/95 backdrop-blur-lg">
+            <div class="max-w-7xl mx-auto px-5 py-4 flex flex-col gap-2 text-sm font-semibold text-navy">
+                <a href="#features" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-softgray hover:text-teal transition">المميزات</a>
+                <a href="#screenshots" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-softgray hover:text-teal transition">جولة بالصور</a>
+                <a href="#how-it-works" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-softgray hover:text-teal transition">كيف يعمل؟</a>
+                <a href="#comparison" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-softgray hover:text-teal transition">المقارنة</a>
+                <a href="#faq" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-softgray hover:text-teal transition">الأسئلة الشائعة</a>
+                <a href="https://wa.me/201002686720?text=السلام%20عليكم،%20أريد%20الاستفسار%20عن%20برنامج%20Rosteva" target="_blank" rel="noopener" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl bg-softgray text-teal flex items-center justify-between">
+                    <span>الدعم الفني عبر واتساب</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                 </a>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <header class="relative pt-14 pb-24 lg:pt-20 lg:pb-32 hero-grid overflow-hidden">
+    <header class="relative pt-14 pb-20 lg:pt-20 lg:pb-28 hero-grid overflow-hidden">
         <!-- Decorative Blurs -->
         <div class="absolute top-0 right-1/4 w-96 h-96 bg-teal/10 rounded-full blur-3xl -z-10"></div>
         <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-amber/10 rounded-full blur-3xl -z-10"></div>
@@ -90,7 +146,7 @@
             <div class="text-center max-w-4xl mx-auto">
                 <div class="inline-flex items-center gap-2 bg-white border border-teal/20 shadow-sm text-teal px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-6">
                     <span class="w-2 h-2 rounded-full bg-teal animate-ping"></span>
-                    الإصدار <span data-rosteva-version class="font-en">v1.0.2</span> جاهز الآن لنظام ويندوز (Windows)
+                    الإصدار <span data-rosteva-version class="font-en">v1.1.1</span> جاهز الآن لنظام ويندوز (Windows)
                 </div>
 
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-navy leading-[1.2] mb-6">
@@ -98,76 +154,115 @@
                     <span class="text-transparent bg-clip-text bg-gradient-to-l from-teal to-navy">وسيطرة كاملة على تنظيم فريقك.</span>
                 </h1>
 
-                <p class="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed mb-10">
+                <p class="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed mb-9">
                     برنامج ديسكتوب عملي صُمم خصيصاً لمشرفي التمريض ورؤساء الأقسام في المستشفيات؛ لتجهيز روستر الشهر، وتوزيع الورديات والراحات، وكشف التعارضات، وطباعة تقارير PDF و Excel — <strong class="text-navy">أوفلاين 100%.</strong>
                 </p>
 
-                <!-- Buttons -->
-                <div id="download" class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-5">
-                  <a href="https://github.com/automatechio/rosteva-releases/releases/latest" data-rosteva-download class="w-full sm:w-auto flex items-center justify-center gap-3 bg-navy hover:bg-navyDark text-white font-bold text-lg px-8 py-4 rounded-2xl shadow-xl shadow-navy/25 transition transform hover:-translate-y-1">
-                        <svg class="w-6 h-6 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                        حمّل النسخة التجريبية (14 يوم مجاناً)
+                <!-- Primary CTAs -->
+                <div id="download" class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
+                    <a href="https://github.com/automatechio/rosteva-releases/releases/latest" data-rosteva-download class="w-full sm:w-auto flex items-center justify-center gap-3 bg-navy hover:bg-navyDark text-white font-bold text-lg px-8 py-4 rounded-2xl shadow-xl shadow-navy/25 transition transform hover:-translate-y-0.5">
+                        <svg class="w-6 h-6 text-amber shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"></path></svg>
+                        <span>حمّل النسخة التجريبية (14 يوم مجاناً)</span>
                     </a>
-                    <a href="https://wa.me/201002686720?text=السلام%20عليكم،%20أريد%20الاستفسار%20عن%20برنامج%20Rosteva" target="_blank" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-white hover:bg-gray-50 text-navy border border-gray-300 font-bold text-lg px-7 py-4 rounded-2xl shadow-sm transition">
-                        تواصل عبر واتساب
+                    <a href="https://wa.me/201002686720?text=السلام%20عليكم،%20أريد%20الاستفسار%20عن%20برنامج%20Rosteva" target="_blank" rel="noopener" class="w-full sm:w-auto flex items-center justify-center gap-2.5 bg-white hover:bg-gray-50 text-navy border border-gray-300 font-bold text-lg px-7 py-4 rounded-2xl shadow-sm transition">
+                        <svg class="w-5 h-5 text-teal shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                        <span>تواصل عبر واتساب</span>
                     </a>
                 </div>
-                <p class="text-xs sm:text-sm text-gray-500 mb-14">
-    يعمل على Windows 10 / 11 (64-bit)
-    <span id="rosteva-release-meta" class="hidden">
-        &bull; الحجم: <strong data-rosteva-size class="text-navy"></strong>
-        &bull; تاريخ الإصدار: <strong data-rosteva-date class="font-en text-navy"></strong>
-    </span>
-    &bull; بياناتك تبقى على جهازك فقط
-</p>
+
+                <!-- Compact 4-Item Trust Strip -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-5">
+                    <span class="inline-flex items-center gap-1.5 bg-white/90 border border-gray-200/90 text-navy text-xs font-semibold px-3.5 py-1.5 rounded-full shadow-sm">
+                        <svg class="w-3.5 h-3.5 text-teal shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span>14 يوم تجربة مجانية</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 bg-white/90 border border-gray-200/90 text-navy text-xs font-semibold px-3.5 py-1.5 rounded-full shadow-sm">
+                        <svg class="w-3.5 h-3.5 text-teal shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        <span>عمل 100% بدون إنترنت</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 bg-white/90 border border-gray-200/90 text-navy text-xs font-semibold px-3.5 py-1.5 rounded-full shadow-sm">
+                        <svg class="w-3.5 h-3.5 text-teal shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        <span>تصدير PDF و Excel رسمي</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 bg-white/90 border border-gray-200/90 text-navy text-xs font-semibold px-3.5 py-1.5 rounded-full shadow-sm">
+                        <svg class="w-3.5 h-3.5 text-teal shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        <span>دعم تعدد الأقسام</span>
+                    </span>
+                </div>
+
+                <p class="text-xs sm:text-sm text-gray-500 mb-12">
+                    يعمل على Windows 10 / 11 (64-bit)
+                    <span id="rosteva-release-meta" class="hidden">
+                        &bull; الحجم: <strong data-rosteva-size class="text-navy"></strong>
+                        &bull; تاريخ الإصدار: <strong data-rosteva-date class="font-en text-navy"></strong>
+                    </span>
+                    &bull; بياناتك تبقى على جهازك فقط
+                </p>
             </div>
 
-            <!-- Interactive-Style Desktop App Mockup -->
-            <div class="max-w-5xl mx-auto">
+            <!-- Medical-Calm Desktop App Showcase Frame -->
+            <div class="max-w-5xl mx-auto" data-reveal>
                 <div class="bg-navyDark rounded-2xl sm:rounded-3xl p-2 sm:p-3 shadow-2xl border border-gray-700/50">
-                    <!-- Window Top Bar -->
-                    <div class="flex items-center justify-between px-4 py-2.5 border-b border-white/10 text-xs text-gray-400">
-                        <div class="flex items-center gap-2">
-                            <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
-                            <span class="w-3 h-3 rounded-full bg-amber/80"></span>
-                            <span class="w-3 h-3 rounded-full bg-tealLight/80"></span>
-                            <span class="mr-3 font-en font-semibold text-gray-300">Rosteva <span data-rosteva-version>v1.0.2</span> — روستر قسم العمليات (ديسمبر 2026)</span>
+                    <!-- Windows Medical-Calm Title Bar -->
+                    <div class="flex items-center justify-between px-3 sm:px-4 py-2 border-b border-white/10 text-xs text-gray-300">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <img src="./icon.png" alt="" class="w-5 h-5 rounded-md object-contain shrink-0">
+                            <span class="font-en font-semibold text-white truncate">Rosteva <span data-rosteva-version>v1.1.1</span></span>
+                            <span class="hidden sm:inline text-gray-400">&mdash; روستر قسم ICU</span>
                         </div>
-                        <div class="hidden sm:flex items-center gap-2">
-                            <span class="bg-teal/20 text-tealLight px-2.5 py-0.5 rounded-md font-semibold">أوفلاين ✓</span>
-                            <span class="bg-white/10 text-gray-200 px-2.5 py-0.5 rounded-md">تصدير PDF / Excel</span>
+                        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                            <span class="hidden sm:inline-flex items-center gap-1.5 bg-teal/20 text-tealLight px-2.5 py-0.5 rounded-md font-semibold">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                <span>أوفلاين 100%</span>
+                            </span>
+                            <span class="hidden md:inline-flex bg-white/10 text-gray-200 px-2.5 py-0.5 rounded-md">تصدير PDF / Excel</span>
+                            <div class="hidden sm:flex items-center gap-1 text-gray-400 ps-2 border-s border-white/10">
+                                <span class="w-6 h-6 inline-flex items-center justify-center rounded hover:bg-white/10">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 12h12"></path></svg>
+                                </span>
+                                <span class="w-6 h-6 inline-flex items-center justify-center rounded hover:bg-white/10">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"></rect></svg>
+                                </span>
+                                <span class="w-6 h-6 inline-flex items-center justify-center rounded hover:bg-white/10">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"></path></svg>
+                                </span>
+                            </div>
                         </div>
                     </div>
 
                     <!-- App Content Preview -->
                     <div class="bg-white rounded-xl sm:rounded-2xl overflow-hidden mt-2 text-right">
-                        <!-- Toolbar -->
-                        <div class="bg-softgray px-4 py-3 border-b border-gray-200 flex flex-wrap items-center justify-between gap-3">
+                        <!-- Calm Status Bar matching actual 100% full-coverage screenshot -->
+                        <div class="bg-softgray px-4 py-2.5 border-b border-gray-200 flex flex-wrap items-center justify-between gap-3">
                             <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-navy">
                                 <span class="bg-navy text-white px-3 py-1 rounded-lg">جدول الورديات</span>
-                                <span class="text-gray-500 px-3 py-1">الإحصائيات والعدالة</span>
-                                <span class="text-gray-500 px-3 py-1 hidden sm:inline">تبديل الورديات</span>
+                                <span class="text-gray-500 px-2.5 py-1">الإحصائيات والعدالة</span>
+                                <span class="text-gray-500 px-2.5 py-1 hidden sm:inline">التقارير والتصدير</span>
                             </div>
-                            <div class="flex items-center gap-2 text-xs font-semibold">
-                                <span class="bg-amber/20 text-amber-800 border border-amber/40 px-3 py-1 rounded-lg text-navy">⚠️ تنبيه: عجز 1 سهر يوم الخميس</span>
-                            </div>
+                            <span class="inline-flex items-center gap-1.5 bg-teal/10 text-teal border border-teal/25 px-3 py-1 rounded-lg text-xs font-bold">
+                                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <span>تغطية مكتملة 100% &bull; صفر عجز</span>
+                            </span>
                         </div>
 
-                        <!-- Roster Table Preview -->
-                        <!-- App Content Preview -->
-<div class="bg-white rounded-xl sm:rounded-2xl overflow-hidden mt-2 relative group cursor-pointer" onclick="openLightbox(0)">
-    <img src="./screenshots/01_generated_roster.png" alt="الجدول الشهري المتكامل بالألوان في Rosteva" class="w-full h-auto block transition duration-500 group-hover:scale-[1.01]">
-    <div class="absolute inset-0 bg-navy/0 group-hover:bg-navy/20 transition flex items-center justify-center">
-        <span class="opacity-0 group-hover:opacity-100 transition bg-navy/90 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-lg">
-            🔍 اضغط لتكبير الصورة
-        </span>
-    </div>
-</div>
+                        <div class="relative group cursor-pointer bg-white" onclick="openLightbox(0)">
+                            <img src="./screenshots/01_generated_roster.png" alt="الجدول الشهري المتكامل بالألوان في Rosteva" decoding="async" class="w-full h-auto block transition duration-500 group-hover:scale-[1.01]">
+                            <div class="absolute inset-0 bg-navy/0 group-hover:bg-navy/20 transition flex items-center justify-center">
+                                <span class="opacity-0 group-hover:opacity-100 transition bg-navy/90 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-lg inline-flex items-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6"></path></svg>
+                                    <span>اضغط لتكبير الصورة</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </header>
 
     <!-- Impact Stats Bar -->
     <section class="bg-navy text-white py-12 border-y border-white/10">
-        <div class="max-w-6xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center" data-reveal>
             <div>
                 <div class="font-en text-3xl sm:text-4xl font-extrabold text-amber mb-1">75%</div>
                 <div class="text-sm text-gray-300">توفير في وقت إعداد الروستر</div>
@@ -190,7 +285,7 @@
     <!-- Bento Grid Features -->
     <section id="features" class="py-24 bg-softgray">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="text-center max-w-2xl mx-auto mb-16">
+            <div class="text-center max-w-2xl mx-auto mb-16" data-reveal>
                 <span class="text-teal font-bold text-sm tracking-wider uppercase">مميزات Rosteva</span>
                 <h2 class="text-3xl sm:text-4xl font-bold text-navy mt-2 mb-4">أدوات ذكية صُممت لراحة مشرف التمريض</h2>
                 <p class="text-gray-600">كل تفصيلة في البرنامج مبنية من واقع العمل الفعلي داخل أقسام المستشفيات.</p>
@@ -198,9 +293,11 @@
 
             <div class="grid grid-cols-1 md:grid-cols-6 gap-6">
                 <!-- Large Card 1 -->
-                <div class="md:col-span-4 bg-white p-8 rounded-3xl border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div class="md:col-span-4 bg-white p-8 rounded-3xl border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between" data-reveal>
                     <div>
-                        <div class="w-12 h-12 rounded-2xl bg-teal/10 text-teal flex items-center justify-center text-2xl mb-5">⚡</div>
+                        <div class="w-12 h-12 rounded-2xl bg-teal/10 text-teal border border-teal/20 flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
                         <h3 class="text-2xl font-bold text-navy mb-3">توزيع وتعديل فائق السرعة (أسرع من الورقة والإكسل)</h3>
                         <p class="text-gray-600 leading-relaxed">
                             ملء تلقائي وسريع للراحات، نسخ وتكرار الورديات، حذف جماعي للخلايا، وميزة <strong>تبديل النوبتجيات (Shift Swap)</strong> بين الزملاء بضغطة زر مع الحفاظ على دقة الساعات.
@@ -214,9 +311,11 @@
                 </div>
 
                 <!-- Small Card 2 -->
-                <div class="md:col-span-2 bg-navy text-white p-8 rounded-3xl shadow-md flex flex-col justify-between">
+                <div class="md:col-span-2 bg-navy text-white p-8 rounded-3xl shadow-md flex flex-col justify-between" data-reveal>
                     <div>
-                        <div class="w-12 h-12 rounded-2xl bg-white/10 text-amber flex items-center justify-center text-2xl mb-5">🛡️</div>
+                        <div class="w-12 h-12 rounded-2xl bg-white/10 text-amber border border-white/10 flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        </div>
                         <h3 class="text-xl font-bold mb-3">كشف التعارضات الذكي</h3>
                         <p class="text-gray-300 text-sm leading-relaxed">
                             ينبهك البرنامج فوراً عند وجود عجز في التغطية أو ورديات متداخلة، مع الحفاظ على مبدأ <strong>Manual First</strong> (لا تعديلات صامتة من ورائك).
@@ -225,68 +324,292 @@
                 </div>
 
                 <!-- Medium Card 3 -->
-                <div class="md:col-span-2 bg-white p-7 rounded-3xl border border-gray-200 shadow-sm hover:shadow-md transition">
-                    <div class="w-12 h-12 rounded-2xl bg-amber/15 text-amber flex items-center justify-center text-2xl mb-5">📊</div>
+                <div class="md:col-span-2 bg-white p-7 rounded-3xl border border-gray-200 shadow-sm hover:shadow-md transition" data-reveal>
+                    <div class="w-12 h-12 rounded-2xl bg-amber/15 text-amber border border-amber/25 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    </div>
                     <h3 class="text-xl font-bold text-navy mb-2">إحصائيات وعدالة التوزيع</h3>
                     <p class="text-gray-600 text-sm leading-relaxed">حساب فوري لإجمالي ساعات العمل والراحات لكل ممرض لضمان العدالة والشفافية داخل القسم.</p>
                 </div>
 
                 <!-- Medium Card 4 -->
-                <div class="md:col-span-2 bg-white p-7 rounded-3xl border border-gray-200 shadow-sm hover:shadow-md transition">
-                    <div class="w-12 h-12 rounded-2xl bg-teal/10 text-teal flex items-center justify-center text-2xl mb-5">🖨️</div>
+                <div class="md:col-span-2 bg-white p-7 rounded-3xl border border-gray-200 shadow-sm hover:shadow-md transition" data-reveal>
+                    <div class="w-12 h-12 rounded-2xl bg-teal/10 text-teal border border-teal/20 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    </div>
                     <h3 class="text-xl font-bold text-navy mb-2">تصدير PDF و Excel عربي</h3>
                     <p class="text-gray-600 text-sm leading-relaxed">طباعة فورية لكشوف الروستر الشهرية بتنسيق عربي (RTL) أنيق وجاهز للاعتماد والتعليق.</p>
                 </div>
 
                 <!-- Medium Card 5 -->
-                <div class="md:col-span-2 bg-white p-7 rounded-3xl border border-gray-200 shadow-sm hover:shadow-md transition">
-                    <div class="w-12 h-12 rounded-2xl bg-navy/10 text-navy flex items-center justify-center text-2xl mb-5">💾</div>
+                <div class="md:col-span-2 bg-white p-7 rounded-3xl border border-gray-200 shadow-sm hover:shadow-md transition" data-reveal>
+                    <div class="w-12 h-12 rounded-2xl bg-navy/10 text-navy border border-navy/15 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
+                    </div>
                     <h3 class="text-xl font-bold text-navy mb-2">أوفلاين ونسخ احتياطي</h3>
                     <p class="text-gray-600 text-sm leading-relaxed">بياناتك محفوظة محلياً على جهازك بالكامل مع إمكانية أخذ نسخة احتياطية أو نقلها بسهولة.</p>
                 </div>
             </div>
         </div>
     </section>
-<!-- Interactive Screenshots Gallery -->
-<section id="screenshots" class="py-24 bg-white border-t border-gray-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-            <span class="text-teal font-bold text-sm tracking-wider">لقطات حقيقية من الإصدار <span data-rosteva-version class="font-en">v1.0.2</span></span>
-            <h2 class="text-3xl sm:text-4xl font-bold text-navy mt-2 mb-3">جولة داخل برنامج Rosteva</h2>
-            <p class="text-gray-600">اضغط على أي صورة لتكبيرها ومشاهدة تفاصيل الواجهة والتقارير بوضوح.</p>
+
+    <!-- Interactive Screenshots Gallery -->
+    <section id="screenshots" class="py-24 bg-white border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10" data-reveal>
+                <span class="text-teal font-bold text-sm tracking-wider">لقطات حقيقية من الإصدار <span data-rosteva-version class="font-en">v1.1.1</span></span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-navy mt-2 mb-3">جولة داخل برنامج Rosteva</h2>
+                <p class="text-gray-600">اضغط على أي صورة لتكبيرها ومشاهدة تفاصيل الواجهة والتقارير بوضوح.</p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12" id="gallery-tabs">
+                <button onclick="filterGallery('all', this)" class="gallery-tab bg-navy text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition">الكل (9)</button>
+                <button onclick="filterGallery('roster', this)" class="gallery-tab bg-softgray text-gray-600 hover:bg-gray-200 px-5 py-2.5 rounded-xl text-sm font-semibold transition">الروستر والفريق</button>
+                <button onclick="filterGallery('stats', this)" class="gallery-tab bg-softgray text-gray-600 hover:bg-gray-200 px-5 py-2.5 rounded-xl text-sm font-semibold transition">القواعد والإحصائيات</button>
+                <button onclick="filterGallery('export', this)" class="gallery-tab bg-softgray text-gray-600 hover:bg-gray-200 px-5 py-2.5 rounded-xl text-sm font-semibold transition">الطباعة والتصدير</button>
+                <button onclick="filterGallery('settings', this)" class="gallery-tab bg-softgray text-gray-600 hover:bg-gray-200 px-5 py-2.5 rounded-xl text-sm font-semibold transition">الإعدادات</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" id="gallery-grid"></div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-[100] bg-navyDark/95 backdrop-blur-md hidden flex-col items-center justify-center p-4 sm:p-8" onclick="closeLightbox(event)">
+        <div class="w-full max-w-6xl flex items-center justify-between mb-4">
+            <span id="lightbox-counter" class="font-en text-xs sm:text-sm font-bold text-gray-300 bg-white/10 px-3.5 py-1.5 rounded-full">1 / 9</span>
+            <button onclick="closeLightbox(event, true)" class="bg-white/10 hover:bg-white/20 text-white w-10 h-10 rounded-full flex items-center justify-center transition" aria-label="إغلاق">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
         </div>
 
-        <!-- Filter Tabs -->
-        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12" id="gallery-tabs">
-            <button onclick="filterGallery('all', this)" class="gallery-tab bg-navy text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition">الكل (9)</button>
-            <button onclick="filterGallery('roster', this)" class="gallery-tab bg-softgray text-gray-600 hover:bg-gray-200 px-5 py-2.5 rounded-xl text-sm font-semibold transition">الروستر والفريق</button>
-            <button onclick="filterGallery('stats', this)" class="gallery-tab bg-softgray text-gray-600 hover:bg-gray-200 px-5 py-2.5 rounded-xl text-sm font-semibold transition">القواعد والإحصائيات</button>
-            <button onclick="filterGallery('export', this)" class="gallery-tab bg-softgray text-gray-600 hover:bg-gray-200 px-5 py-2.5 rounded-xl text-sm font-semibold transition">الطباعة والتصدير</button>
-            <button onclick="filterGallery('settings', this)" class="gallery-tab bg-softgray text-gray-600 hover:bg-gray-200 px-5 py-2.5 rounded-xl text-sm font-semibold transition">الإعدادات</button>
+        <div class="max-w-6xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+            <div class="relative w-full flex items-center justify-center">
+                <button onclick="navigateLightbox(-1)" class="absolute right-2 sm:-right-12 bg-white/15 hover:bg-teal text-white w-11 h-11 rounded-full flex items-center justify-center transition shadow-lg" aria-label="السابق">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                </button>
+                <img id="lightbox-img" src="" alt="" class="max-h-[70vh] w-auto max-w-full rounded-2xl shadow-2xl border border-white/10">
+                <button onclick="navigateLightbox(1)" class="absolute left-2 sm:-left-12 bg-white/15 hover:bg-teal text-white w-11 h-11 rounded-full flex items-center justify-center transition shadow-lg" aria-label="التالي">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+            </div>
+            <div class="mt-5 text-center max-w-3xl">
+                <span id="lightbox-badge" class="inline-block bg-teal/20 text-tealLight text-xs font-bold px-3 py-1 rounded-full mb-2"></span>
+                <h3 id="lightbox-title" class="text-white text-xl sm:text-2xl font-bold mb-1.5"></h3>
+                <p id="lightbox-desc" class="text-gray-300 text-sm sm:text-base leading-relaxed"></p>
+            </div>
         </div>
-
-        <!-- Gallery Grid -->
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" id="gallery-grid"></div>
     </div>
-</section>
 
-<!-- Lightbox Modal -->
-<div id="lightbox" class="fixed inset-0 z-[100] bg-navyDark/95 backdrop-blur-md hidden flex-col items-center justify-center p-4 sm:p-8" onclick="closeLightbox(event)">
-    <button onclick="closeLightbox(event, true)" class="absolute top-5 left-5 bg-white/10 hover:bg-white/20 text-white w-11 h-11 rounded-full flex items-center justify-center text-2xl transition" aria-label="إغلاق">&times;</button>
-    
-    <div class="max-w-6xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
-        <div class="relative w-full flex items-center justify-center">
-            <button onclick="navigateLightbox(-1)" class="absolute right-2 sm:-right-12 bg-white/15 hover:bg-teal text-white w-11 h-11 rounded-full flex items-center justify-center text-xl font-bold transition shadow-lg" aria-label="السابق">&#10094;</button>
-            <img id="lightbox-img" src="" alt="" class="max-h-[72vh] w-auto max-w-full rounded-2xl shadow-2xl border border-white/10">
-            <button onclick="navigateLightbox(1)" class="absolute left-2 sm:-left-12 bg-white/15 hover:bg-teal text-white w-11 h-11 rounded-full flex items-center justify-center text-xl font-bold transition shadow-lg" aria-label="التالي">&#10095;</button>
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-20 bg-white border-y border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16" data-reveal>
+                <h2 class="text-3xl font-bold text-navy mb-4">ابدأ العمل في 3 خطوات بسيطة</h2>
+                <p class="text-gray-600">لا يحتاج إلى خبرة تقنية أو إعدادات معقدة.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-6 bg-softgray/60 rounded-3xl border border-gray-200/70" data-reveal>
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-teal text-white flex items-center justify-center shadow-lg shadow-teal/25 mb-5">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"></path></svg>
+                    </div>
+                    <span class="inline-block font-en text-xs font-bold text-teal bg-teal/10 px-2.5 py-0.5 rounded-full mb-2">01</span>
+                    <h3 class="text-xl font-bold text-navy mb-2">حمّل وثبّت البرنامج</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">نزّل ملف التثبيت لويندوز وابدأ فترتك التجريبية المجانية لمدة 14 يوم فوراً بدون تسجيل حساب.</p>
+                </div>
+                <div class="text-center p-6 bg-softgray/60 rounded-3xl border border-gray-200/70" data-reveal>
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-navy text-white flex items-center justify-center shadow-lg shadow-navy/25 mb-5">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    </div>
+                    <span class="inline-block font-en text-xs font-bold text-navy bg-navy/10 px-2.5 py-0.5 rounded-full mb-2">02</span>
+                    <h3 class="text-xl font-bold text-navy mb-2">أضف قسمك وفريقك</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">أدخل أسماء طاقم التمريض مرة واحدة (أو دفعة واحدة) وابدأ في توزيع الورديات والراحات بسلاسة.</p>
+                </div>
+                <div class="text-center p-6 bg-softgray/60 rounded-3xl border border-gray-200/70" data-reveal>
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-amber text-navy flex items-center justify-center shadow-lg shadow-amber/25 mb-5">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    </div>
+                    <span class="inline-block font-en text-xs font-bold text-navy bg-amber/20 px-2.5 py-0.5 rounded-full mb-2">03</span>
+                    <h3 class="text-xl font-bold text-navy mb-2">اطبع واعتمد الروستر</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">راجع الإحصائيات والتنبيهات، ثم صدّر الجدول كملف PDF أو Excel جاهز للطباعة في ثوانٍ.</p>
+                </div>
+            </div>
         </div>
-        <div class="mt-5 text-center max-w-3xl">
-            <span id="lightbox-badge" class="inline-block bg-teal/20 text-tealLight text-xs font-bold px-3 py-1 rounded-full mb-2"></span>
-            <h3 id="lightbox-title" class="text-white text-xl sm:text-2xl font-bold mb-1.5"></h3>
-            <p id="lightbox-desc" class="text-gray-300 text-sm sm:text-base leading-relaxed"></p>
+    </section>
+
+    <!-- Comparison Section -->
+    <section id="comparison" class="py-20 bg-softgray">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="grid md:grid-cols-2 gap-8" data-reveal>
+                <div class="bg-white border border-red-100 rounded-3xl p-8 shadow-sm">
+                    <h3 class="text-xl font-bold text-red-600 mb-6 flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-red-50 text-red-600 inline-flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </span>
+                        <span>قبل Rosteva (الإكسل والورق)</span>
+                    </h3>
+                    <ul class="space-y-4 text-gray-600 text-sm">
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-4 h-4 text-red-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            <span>ساعات طويلة من الإرهاق الذهني كل شهر.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-4 h-4 text-red-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            <span>أخطاء متكررة في حساب الساعات والراحات التعويضية.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-4 h-4 text-red-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            <span>اكتشاف عجز التغطية متأخراً بعد طباعة الجدول.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-4 h-4 text-red-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            <span>صعوبة تنسيق الجداول للطباعة وتعديلها عند التبديل.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white border-2 border-teal rounded-3xl p-8 shadow-md relative">
+                    <span class="absolute -top-3.5 left-6 bg-teal text-white text-xs font-bold px-3 py-1 rounded-full">الحل الاحترافي</span>
+                    <h3 class="text-xl font-bold text-teal mb-6 flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-teal/10 text-teal inline-flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                        </span>
+                        <span>مع برنامج Rosteva</span>
+                    </h3>
+                    <ul class="space-y-4 text-navy font-medium text-sm">
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-4 h-4 text-teal shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>تجهيز روستر الشهر كامل في ربع الوقت وبهدوء تام.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-4 h-4 text-teal shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>حساب تلقائي ودقيق للساعات والعدالة لكل ممرض.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-4 h-4 text-teal shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>تنبيهات فورية لأي تعارض أو نقص في تغطية اليوم.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <svg class="w-4 h-4 text-teal shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.25" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            <span>تصدير PDF و Excel منسق وجاهز للطباعة بضغطة زر.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </div>
-    </div>
-</div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 bg-white border-t border-gray-200">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12" data-reveal>
+                <h2 class="text-3xl font-bold text-navy mb-3">الأسئلة الشائعة</h2>
+                <p class="text-gray-600">كل ما يدور في ذهنك حول استخدام وتفعيل Rosteva.</p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="faq-item bg-softgray rounded-2xl border border-gray-200 overflow-hidden" data-open="false">
+                    <button type="button" onclick="toggleFaq(this)" aria-expanded="false" class="w-full p-5 flex items-center justify-between text-right font-bold text-navy hover:text-teal transition">
+                        <span>هل يحتاج البرنامج إلى اتصال دائم بالإنترنت؟</span>
+                        <svg class="faq-chevron w-5 h-5 text-teal shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-panel">
+                        <div class="faq-panel-inner">
+                            <p class="px-5 pb-5 text-gray-600 text-sm leading-relaxed">لا نهائياً. البرنامج يعمل أوفلاين 100% على جهازك، وجميع بيانات القسم والممرضين محفوظة محلياً بأمان تام ولا يتم رفعها على أي خادم خارجي.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-softgray rounded-2xl border border-gray-200 overflow-hidden" data-open="false">
+                    <button type="button" onclick="toggleFaq(this)" aria-expanded="false" class="w-full p-5 flex items-center justify-between text-right font-bold text-navy hover:text-teal transition">
+                        <span>ماذا يحدث لبياناتي بعد انتهاء الـ 14 يوم؟</span>
+                        <svg class="faq-chevron w-5 h-5 text-teal shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-panel">
+                        <div class="faq-panel-inner">
+                            <p class="px-5 pb-5 text-gray-600 text-sm leading-relaxed">تبقى جميع بياناتك وجداولك محفوظة بالكامل على جهازك دون أي حذف، وينتقل التطبيق فقط إلى وضع القراءة للمعاينة وتصدير نسخك الاحتياطية حتى تقوم بإدخال مفتاح التفعيل.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-softgray rounded-2xl border border-gray-200 overflow-hidden" data-open="false">
+                    <button type="button" onclick="toggleFaq(this)" aria-expanded="false" class="w-full p-5 flex items-center justify-between text-right font-bold text-navy hover:text-teal transition">
+                        <span>كيف يتم تفعيل النسخة الكاملة؟</span>
+                        <svg class="faq-chevron w-5 h-5 text-teal shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-panel">
+                        <div class="faq-panel-inner">
+                            <p class="px-5 pb-5 text-gray-600 text-sm leading-relaxed">تنسخ كود الجهاز (Device ID) من تبويب «عن التطبيق» وترسله لنا عبر واتساب بيزنس مع قيمة الدعم المناسبة، فنرسل لك مفتاح التفعيل فوراً لتشغيل النسخة الكاملة أوفلاين بدون إنترنت.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-softgray rounded-2xl border border-gray-200 overflow-hidden" data-open="false">
+                    <button type="button" onclick="toggleFaq(this)" aria-expanded="false" class="w-full p-5 flex items-center justify-between text-right font-bold text-navy hover:text-teal transition">
+                        <span>هل يمكنني استخدام البرنامج لأكثر من قسم؟</span>
+                        <svg class="faq-chevron w-5 h-5 text-teal shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-panel">
+                        <div class="faq-panel-inner">
+                            <p class="px-5 pb-5 text-gray-600 text-sm leading-relaxed">نعم، يمكنك إنشاء وإدارة أكثر من قسم وفرق تمريض مختلفة من نفس البرنامج مع ترقيم وتقارير مستقلة لكل قسم.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-softgray rounded-2xl border border-gray-200 overflow-hidden" data-open="false">
+                    <button type="button" onclick="toggleFaq(this)" aria-expanded="false" class="w-full p-5 flex items-center justify-between text-right font-bold text-navy hover:text-teal transition">
+                        <span>هل البرنامج يدعم الطباعة باللغة العربية بشكل سليم؟</span>
+                        <svg class="faq-chevron w-5 h-5 text-teal shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="faq-panel">
+                        <div class="faq-panel-inner">
+                            <p class="px-5 pb-5 text-gray-600 text-sm leading-relaxed">نعم، Rosteva مصمم خصيصاً للبيئة العربية ويدعم تصدير جداول PDF و Excel باتجاه عربي سليم (RTL) ومنسق للطباعة المباشرة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Banner -->
+    <section class="py-20 bg-gradient-to-br from-navy to-navyDark text-white text-center relative overflow-hidden">
+        <div class="max-w-3xl mx-auto px-4 relative z-10" data-reveal>
+            <h2 class="text-3xl sm:text-4xl font-bold mb-4">جرّب Rosteva اليوم وارتاح من عذاب الروستر</h2>
+            <p class="text-gray-300 text-lg mb-8">14 يوم تجربة مجانية كاملة — بدون أي التزام.</p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://github.com/automatechio/rosteva-releases/releases/latest" data-rosteva-download class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-teal hover:bg-tealLight text-white font-bold text-lg px-9 py-4 rounded-2xl shadow-xl transition">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"></path></svg>
+                    <span>تحميل Rosteva <span data-rosteva-version class="font-en">v1.1.1</span> لويندوز</span>
+                </a>
+                <a href="https://wa.me/201002686720?text=السلام%20عليكم،%20أريد%20تفعيل%20أو%20الاستفسار%20عن%20Rosteva" target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-lg px-8 py-4 rounded-2xl transition">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                    <span>تواصل عبر واتساب</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-softgray border-t border-gray-200 py-10 text-sm text-gray-500">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <span class="font-en font-bold text-navy">Rosteva</span> &mdash; تطوير وتصميم: <strong class="text-navy">Abdallah Elahmar</strong>
+            </div>
+            <div class="flex items-center gap-6 font-medium">
+                <a href="mailto:automatech.io+rosteva-app@gmail.com" class="hover:text-teal transition">البريد الإلكتروني</a>
+                <a href="https://wa.me/201002686720" target="_blank" rel="noopener" class="hover:text-teal transition">واتساب بيزنس</a>
+            </div>
+            <div>&copy; 2026 Rosteva. جميع الحقوق محفوظة.</div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/201002686720?text=السلام%20عليكم،%20أريد%20الاستفسار%20عن%20برنامج%20Rosteva" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب" class="fixed bottom-6 left-6 z-50 bg-[#25D366] hover:bg-[#1ebe5d] text-white p-4 rounded-full shadow-2xl transition transform hover:scale-110 flex items-center gap-2">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+    </a>
 
 <script>
     const screenshotsData = [
@@ -357,6 +680,41 @@
 
     let currentIndex = 0;
 
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        const btn = document.getElementById('mobile-menu-toggle');
+        const openIcon = document.getElementById('mobile-menu-icon-open');
+        const closeIcon = document.getElementById('mobile-menu-icon-close');
+        const isHidden = menu.classList.contains('hidden');
+        menu.classList.toggle('hidden', !isHidden);
+        btn.setAttribute('aria-expanded', String(isHidden));
+        openIcon.classList.toggle('hidden', isHidden);
+        closeIcon.classList.toggle('hidden', !isHidden);
+    }
+
+    function closeMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        const btn = document.getElementById('mobile-menu-toggle');
+        const openIcon = document.getElementById('mobile-menu-icon-open');
+        const closeIcon = document.getElementById('mobile-menu-icon-close');
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        openIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+    }
+
+    function toggleFaq(btn) {
+        const item = btn.closest('.faq-item');
+        const willOpen = item.getAttribute('data-open') !== 'true';
+        document.querySelectorAll('.faq-item').forEach(el => {
+            el.setAttribute('data-open', 'false');
+            const trigger = el.querySelector('button');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        });
+        item.setAttribute('data-open', String(willOpen));
+        btn.setAttribute('aria-expanded', String(willOpen));
+    }
+
     function renderGallery(filter = 'all') {
         const grid = document.getElementById('gallery-grid');
         grid.innerHTML = '';
@@ -365,9 +723,12 @@
             grid.innerHTML += `
                 <div onclick="openLightbox(${index})" class="group bg-softgray rounded-2xl border border-gray-200 overflow-hidden hover:border-teal/60 hover:shadow-lg transition cursor-pointer flex flex-col">
                     <div class="relative aspect-[16/10] bg-gray-100 overflow-hidden">
-                        <img src="${item.src}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                        <img src="${item.src}" alt="${item.title}" loading="lazy" decoding="async" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
                         <div class="absolute inset-0 bg-navy/0 group-hover:bg-navy/30 transition flex items-center justify-center">
-                            <span class="opacity-0 group-hover:opacity-100 transition bg-white text-navy text-xs font-bold px-3.5 py-1.5 rounded-full shadow">🔍 تكبير</span>
+                            <span class="opacity-0 group-hover:opacity-100 transition bg-white text-navy text-xs font-bold px-3.5 py-1.5 rounded-full shadow inline-flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-teal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6"></path></svg>
+                                <span>تكبير</span>
+                            </span>
                         </div>
                     </div>
                     <div class="p-4 flex-1 flex flex-col">
@@ -404,6 +765,7 @@
         document.getElementById('lightbox-badge').textContent = item.badge;
         document.getElementById('lightbox-title').textContent = item.title;
         document.getElementById('lightbox-desc').textContent = item.desc;
+        document.getElementById('lightbox-counter').textContent = `${currentIndex + 1} / ${screenshotsData.length}`;
     }
 
     function navigateLightbox(dir) {
@@ -428,145 +790,25 @@
         if (e.key === 'ArrowRight') navigateLightbox(-1);
     });
 
+    (function initScrollReveal() {
+        const nodes = document.querySelectorAll('[data-reveal]');
+        if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            nodes.forEach(n => n.classList.add('is-visible'));
+            return;
+        }
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08 });
+        nodes.forEach(n => observer.observe(n));
+    })();
+
     renderGallery();
 </script>
-    <!-- How It Works -->
-    <section id="how-it-works" class="py-20 bg-white border-y border-gray-200">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <h2 class="text-3xl font-bold text-navy mb-4">ابدأ العمل في 3 خطوات بسيطة</h2>
-                <p class="text-gray-600">لا يحتاج إلى خبرة تقنية أو إعدادات معقدة.</p>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="text-center p-6">
-                    <div class="w-14 h-14 mx-auto rounded-2xl bg-teal text-white font-en font-extrabold text-2xl flex items-center justify-center shadow-lg shadow-teal/25 mb-5">1</div>
-                    <h3 class="text-xl font-bold text-navy mb-2">حمّل وثبّت البرنامج</h3>
-                    <p class="text-gray-600 text-sm leading-relaxed">نزّل ملف التثبيت لويندوز وابدأ فترتك التجريبية المجانية لمدة 14 يوم فوراً بدون تسجيل حساب.</p>
-                </div>
-                <div class="text-center p-6">
-                    <div class="w-14 h-14 mx-auto rounded-2xl bg-navy text-white font-en font-extrabold text-2xl flex items-center justify-center shadow-lg shadow-navy/25 mb-5">2</div>
-                    <h3 class="text-xl font-bold text-navy mb-2">أضف قسمك وفريقك</h3>
-                    <p class="text-gray-600 text-sm leading-relaxed">أدخل أسماء طاقم التمريض مرة واحدة (أو دفعة واحدة) وابدأ في توزيع الورديات والراحات بسلاسة.</p>
-                </div>
-                <div class="text-center p-6">
-                    <div class="w-14 h-14 mx-auto rounded-2xl bg-amber text-navy font-en font-extrabold text-2xl flex items-center justify-center shadow-lg shadow-amber/25 mb-5">3</div>
-                    <h3 class="text-xl font-bold text-navy mb-2">اطبع واعتمد الروستر</h3>
-                    <p class="text-gray-600 text-sm leading-relaxed">راجع الإحصائيات والتنبيهات، ثم صدّر الجدول كملف PDF أو Excel جاهز للطباعة في ثوانٍ.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Comparison Section -->
-    <section id="comparison" class="py-20 bg-softgray">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6">
-            <div class="grid md:grid-cols-2 gap-8">
-                <div class="bg-white border border-red-100 rounded-3xl p-8 shadow-sm">
-                    <h3 class="text-xl font-bold text-red-600 mb-6 flex items-center gap-2">
-                        <span>✕</span> قبل Rosteva (الإكسل والورق)
-                    </h3>
-                    <ul class="space-y-4 text-gray-600 text-sm">
-                        <li>• ساعات طويلة من الإرهاق الذهني كل شهر.</li>
-                        <li>• أخطاء متكررة في حساب الساعات والراحات التعويضية.</li>
-                        <li>• اكتشاف عجز التغطية متأخراً بعد طباعة الجدول.</li>
-                        <li>• صعوبة تنسيق الجداول للطباعة وتعديلها عند التبديل.</li>
-                    </ul>
-                </div>
-                <div class="bg-white border-2 border-teal rounded-3xl p-8 shadow-md relative">
-                    <span class="absolute -top-3.5 left-6 bg-teal text-white text-xs font-bold px-3 py-1 rounded-full">الحل الاحترافي</span>
-                    <h3 class="text-xl font-bold text-teal mb-6 flex items-center gap-2">
-                        <span>✓</span> مع برنامج Rosteva
-                    </h3>
-                    <ul class="space-y-4 text-navy font-medium text-sm">
-                        <li>✓ تجهيز روستر الشهر كامل في ربع الوقت وبهدوء تام.</li>
-                        <li>✓ حساب تلقائي ودقيق للساعات والعدالة لكل ممرض.</li>
-                        <li>✓ تنبيهات فورية لأي تعارض أو نقص في تغطية اليوم.</li>
-                        <li>✓ تصدير PDF و Excel منسق وجاهز للطباعة بضغطة زر.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section id="faq" class="py-20 bg-white border-t border-gray-200">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold text-navy mb-3">الأسئلة الشائعة</h2>
-                <p class="text-gray-600">كل ما يدور في ذهنك حول استخدام وتفعيل Rosteva.</p>
-            </div>
-
-            <div class="space-y-4">
-                <details class="group bg-softgray rounded-2xl p-5 border border-gray-200 cursor-pointer">
-                    <summary class="flex items-center justify-between font-bold text-navy">
-                        <span>هل يحتاج البرنامج إلى اتصال دائم بالإنترنت؟</span>
-                        <svg class="w-5 h-5 text-teal transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                    </summary>
-                    <p class="text-gray-600 text-sm mt-3 leading-relaxed">لا نهائياً. البرنامج يعمل أوفلاين 100% على جهازك، وجميع بيانات القسم والممرضين محفوظة محلياً بأمان تام ولا يتم رفعها على أي خادم خارجي.</p>
-                </details>
-
-                <details class="group bg-softgray rounded-2xl p-5 border border-gray-200 cursor-pointer">
-                    <summary class="flex items-center justify-between font-bold text-navy">
-                        <span>كيف أفعّل البرنامج بعد انتهاء الـ 14 يوم المجانية؟</span>
-                        <svg class="w-5 h-5 text-teal transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                    </summary>
-                    <p class="text-gray-600 text-sm mt-3 leading-relaxed">بكل بساطة: تتواصل معنا عبر واتساب بيزنس، وترسل لنا كود الجهاز الظاهر في شاشة التفعيل مع إيصال الدفع (إنستاباي أو فودافون كاش)، ونرسل لك مفتاح التفعيل فوراً ليعمل معك بدون إنترنت.</p>
-                </details>
-
-                <details class="group bg-softgray rounded-2xl p-5 border border-gray-200 cursor-pointer">
-                    <summary class="flex items-center justify-between font-bold text-navy">
-                        <span>هل يمكنني استخدام البرنامج لأكثر من قسم؟</span>
-                        <svg class="w-5 h-5 text-teal transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                    </summary>
-                    <p class="text-gray-600 text-sm mt-3 leading-relaxed">نعم، يمكنك إنشاء وإدارة أكثر من قسم وفرق تمريض مختلفة من نفس البرنامج مع ترقيم وتقارير مستقلة لكل قسم.</p>
-                </details>
-
-                <details class="group bg-softgray rounded-2xl p-5 border border-gray-200 cursor-pointer">
-                    <summary class="flex items-center justify-between font-bold text-navy">
-                        <span>هل البرنامج يدعم الطباعة باللغة العربية بشكل سليم؟</span>
-                        <svg class="w-5 h-5 text-teal transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                    </summary>
-                    <p class="text-gray-600 text-sm mt-3 leading-relaxed">نعم، Rosteva مصمم خصيصاً للبيئة العربية ويدعم تصدير جداول PDF و Excel باتجاه عربي سليم (RTL) ومنسق للطباعة المباشرة.</p>
-                </details>
-            </div>
-        </div>
-    </section>
-
-    <!-- Final CTA Banner -->
-    <section class="py-20 bg-gradient-to-br from-navy to-navyDark text-white text-center relative overflow-hidden">
-        <div class="max-w-3xl mx-auto px-4 relative z-10">
-            <h2 class="text-3xl sm:text-4xl font-bold mb-4">جرّب Rosteva اليوم وارتاح من عذاب الروستر</h2>
-            <p class="text-gray-300 text-lg mb-8">14 يوم تجربة مجانية كاملة — بدون أي التزام.</p>
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-               <a href="https://github.com/automatechio/rosteva-releases/releases/latest" data-rosteva-download class="w-full sm:w-auto bg-teal hover:bg-tealLight text-white font-bold text-lg px-9 py-4 rounded-2xl shadow-xl transition">
-    تحميل Rosteva <span data-rosteva-version class="font-en">v1.0.2</span> لويندوز
-</a>
-                <a href="https://wa.me/201002686720?text=السلام%20عليكم،%20أريد%20تفعيل%20أو%20الاستفسار%20عن%20Rosteva" target="_blank" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-lg px-8 py-4 rounded-2xl transition">
-                    تواصل عبر واتساب
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-softgray border-t border-gray-200 py-10 text-sm text-gray-500">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div>
-                <span class="font-en font-bold text-navy">Rosteva</span> &mdash; تطوير وتصميم: <strong class="text-navy">Abdallah Elahmar</strong>
-            </div>
-            <div class="flex items-center gap-6 font-medium">
-                <a href="mailto:automatech.io+rosteva-app@gmail.com" class="hover:text-teal transition">البريد الإلكتروني</a>
-                <a href="https://wa.me/201002686720" target="_blank" class="hover:text-teal transition">واتساب بيزنس</a>
-            </div>
-            <div>&copy; 2026 Rosteva. جميع الحقوق محفوظة.</div>
-        </div>
-    </footer>
-
-    <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/201002686720?text=السلام%20عليكم،%20أريد%20الاستفسار%20عن%20برنامج%20Rosteva" target="_blank" aria-label="تواصل عبر واتساب" class="fixed bottom-6 left-6 z-50 bg-[#25D366] hover:bg-[#1ebe5d] text-white p-4 rounded-full shadow-2xl transition transform hover:scale-110 flex items-center gap-2">
-        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
-    </a>
 
 <script>
     (async function syncRostevaRelease() {

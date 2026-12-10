@@ -394,8 +394,10 @@
 
     function fetchManifest() {
       var bust = Date.now();
+      var inBlog = /\/blog(\/|$)/.test(window.location.pathname);
+      var localManifest = (inBlog ? '../update.json' : './update.json') + '?t=' + bust;
       var candidates = [
-        './update.json?t=' + bust,
+        localManifest,
         REMOTE_MANIFEST_URL + '?t=' + bust
       ];
       var i = 0;

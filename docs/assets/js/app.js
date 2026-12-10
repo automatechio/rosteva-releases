@@ -1,0 +1,457 @@
+(function () {
+  'use strict';
+
+  var OFFICIAL_SITE_URL = 'https://automatechio.github.io/rosteva-releases/';
+  var FALLBACK_RELEASE_URL = 'https://github.com/automatechio/rosteva-releases/releases/latest';
+  var REMOTE_MANIFEST_URL = 'https://raw.githubusercontent.com/automatechio/rosteva-releases/main/update.json';
+
+  // 1. Sticky navbar scroll elevation (avoid synchronous scrollY read on initial top load)
+  var nav = document.getElementById('site-nav');
+  if (nav) {
+    var syncNavShadow = function () {
+      nav.classList.toggle('is-scrolled', window.scrollY > 16);
+    };
+    window.addEventListener('scroll', syncNavShadow, { passive: true });
+  }
+
+  // 2. Apple-inspired FAQ accordion: single expanded item at a time
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function (item) {
+    item.addEventListener('toggle', function () {
+      if (!item.open) return;
+      faqItems.forEach(function (other) {
+        if (other !== item && other.open) {
+          other.open = false;
+        }
+      });
+    });
+  });
+
+  // 3. Accessible mobile navigation drawer with focus trap
+  var drawer = document.getElementById('mobile-drawer');
+  var drawerToggle = document.getElementById('mobile-menu-toggle');
+  var drawerClose = document.getElementById('mobile-drawer-close');
+  var lastFocusedBeforeDrawer = null;
+
+  function getFocusable(container) {
+    return Array.prototype.slice.call(
+      container.querySelectorAll(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+    );
+  }
+
+  function openDrawer() {
+    if (!drawer || !drawerToggle) return;
+    lastFocusedBeforeDrawer = document.activeElement;
+    drawer.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    drawerToggle.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    if (drawerClose) drawerClose.focus();
+  }
+
+  function closeDrawer() {
+    if (!drawer || !drawerToggle) return;
+    drawer.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    drawerToggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    if (lastFocusedBeforeDrawer && typeof lastFocusedBeforeDrawer.focus === 'function') {
+      lastFocusedBeforeDrawer.focus();
+    }
+  }
+
+  if (drawerToggle && drawer) {
+    drawerToggle.addEventListener('click', openDrawer);
+    if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+    drawer.addEventListener('click', function (e) {
+      if (e.target === drawer) closeDrawer();
+    });
+    drawer.querySelectorAll('a[href]').forEach(function (link) {
+      link.addEventListener('click', closeDrawer);
+    });
+    drawer.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeDrawer();
+        return;
+      }
+      if (e.key === 'Tab') {
+        var focusables = getFocusable(drawer);
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
+  // 4. Mobile link copy & native share actions (prevents useless mobile .exe triggers)
+  var copyBtn = document.getElementById('copy-download-link');
+  var shareBtn = document.getElementById('share-download-link');
+  var feedbackEl = document.getElementById('mobile-copy-feedback');
+
+  function setCopyFeedback(text) {
+    if (feedbackEl) {
+      feedbackEl.textContent = text;
+    }
+  }
+
+  function copyLinkToClipboard() {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(OFFICIAL_SITE_URL).then(
+        function () { return true; },
+        function () { return fallbackCopy(OFFICIAL_SITE_URL); }
+      );
+    }
+    return Promise.resolve(fallbackCopy(OFFICIAL_SITE_URL));
+  }
+
+  function fallbackCopy(text) {
+    var input = document.createElement('textarea');
+    input.value = text;
+    input.setAttribute('readonly', '');
+    input.style.position = 'fixed';
+    input.style.opacity = '0';
+    document.body.appendChild(input);
+    input.select();
+    var ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (_) {
+      ok = false;
+    }
+    document.body.removeChild(input);
+    return ok;
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      copyLinkToClipboard().then(function (ok) {
+        setCopyFeedback(
+          ok
+            ? 'تم نسخ رابط التحميل الرسمي — افتحه على الكمبيوتر لتنزيل البرنامج.'
+            : 'يمكنك نسخ الرابط من شريط المتصفح: ' + OFFICIAL_SITE_URL
+        );
+      });
+    });
+  }
+
+  if (shareBtn) {
+    shareBtn.addEventListener('click', function () {
+      if (navigator.share) {
+        navigator.share({
+          title: 'Rosteva — برنامج إدارة جداول التمريض لويندوز',
+          text: 'جرّب Rosteva على جهاز Windows 10/11 (تجربة مجانية 14 يومًا بدون إنترنت):',
+          url: OFFICIAL_SITE_URL
+        }).catch(function () {});
+      } else {
+        copyLinkToClipboard().then(function () {
+          setCopyFeedback('المشاركة المباشرة غير مدعومة هنا — تم نسخ الرابط لإرساله للكمبيوتر.');
+        });
+      }
+    });
+  }
+
+  // 5. On-Demand Video Facade (defers MP4 players until user interaction)
+  document.querySelectorAll('.video-facade').forEach(function (facade) {
+    var trigger = facade.querySelector('.video-facade-btn');
+    if (!trigger) return;
+    trigger.addEventListener('click', function () {
+      var videoSrc = facade.getAttribute('data-video-src');
+      var posterSrc = facade.getAttribute('data-poster-src');
+      var width = facade.getAttribute('data-video-width') || '1582';
+      var height = facade.getAttribute('data-video-height') || '854';
+      var label = facade.getAttribute('data-video-label') || 'فيديو توضيحي لبرنامج Rosteva';
+      if (!videoSrc) return;
+
+      var video = document.createElement('video');
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.setAttribute('playsinline', '');
+      video.setAttribute('preload', 'metadata');
+      video.width = parseInt(width, 10) || 1582;
+      video.height = parseInt(height, 10) || 854;
+      if (posterSrc) video.poster = posterSrc;
+      video.setAttribute('aria-label', label);
+
+      var source = document.createElement('source');
+      source.src = videoSrc;
+      source.type = 'video/mp4';
+      video.appendChild(source);
+
+      facade.parentNode.replaceChild(video, facade);
+    });
+  });
+
+  // 6. Progressive Gallery Disclosure (true on-demand loading) + Filter + Lightbox
+  var galleryGrid = document.getElementById('gallery-grid');
+  var moreTemplate = document.getElementById('gallery-more-template');
+  var toggleGalleryBtn = document.getElementById('gallery-toggle-btn');
+  var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.gallery-tab'));
+  var galleryCards = Array.prototype.slice.call(document.querySelectorAll('#gallery-grid .gallery-card'));
+  var extraCardsLoaded = false;
+  var galleryExpanded = false;
+  var currentCategory = 'all';
+
+  function bindCardClick(card) {
+    if (card.dataset.lbBound === '1') return;
+    card.dataset.lbBound = '1';
+    card.addEventListener('click', function () {
+      openLightboxFromCard(card);
+    });
+  }
+
+  galleryCards.forEach(bindCardClick);
+
+  function syncToggleButtonState() {
+    if (!toggleGalleryBtn) return;
+    toggleGalleryBtn.setAttribute('aria-expanded', galleryExpanded ? 'true' : 'false');
+    var labelEl = toggleGalleryBtn.querySelector('[data-gallery-toggle-label]');
+    if (labelEl) {
+      labelEl.textContent = galleryExpanded ? 'عرض صور أقل' : 'شوف باقي صور البرنامج';
+    }
+  }
+
+  function expandGallery() {
+    if (moreTemplate && !extraCardsLoaded && galleryGrid) {
+      var fragment = document.importNode(moreTemplate.content, true);
+      var importedCards = Array.prototype.slice.call(fragment.querySelectorAll('.gallery-card'));
+      importedCards.forEach(function (card) {
+        card.classList.add('gallery-extra-card');
+        bindCardClick(card);
+      });
+      galleryGrid.appendChild(fragment);
+      galleryCards = Array.prototype.slice.call(document.querySelectorAll('#gallery-grid .gallery-card'));
+      extraCardsLoaded = true;
+    } else if (extraCardsLoaded) {
+      galleryCards.forEach(function (card) {
+        if (card.classList.contains('gallery-extra-card')) {
+          card.classList.remove('is-collapsed');
+        }
+      });
+    }
+    galleryExpanded = true;
+    syncToggleButtonState();
+  }
+
+  function collapseGallery() {
+    currentCategory = 'all';
+    filterButtons.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-filter') === 'all' ? 'true' : 'false');
+    });
+    galleryCards.forEach(function (card) {
+      card.classList.remove('is-hidden');
+      if (card.classList.contains('gallery-extra-card')) {
+        card.classList.add('is-collapsed');
+      }
+    });
+    galleryExpanded = false;
+    syncToggleButtonState();
+  }
+
+  if (toggleGalleryBtn) {
+    toggleGalleryBtn.addEventListener('click', function () {
+      if (galleryExpanded) {
+        collapseGallery();
+      } else {
+        expandGallery();
+      }
+    });
+  }
+
+  function visibleCards() {
+    return galleryCards.filter(function (card) {
+      return !card.classList.contains('is-hidden') && !card.classList.contains('is-collapsed');
+    });
+  }
+
+  filterButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      currentCategory = btn.getAttribute('data-filter') || 'all';
+      if (currentCategory !== 'all' && !galleryExpanded) {
+        expandGallery();
+      }
+      filterButtons.forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      galleryCards.forEach(function (card) {
+        var cat = card.getAttribute('data-category');
+        var show = currentCategory === 'all' || cat === currentCategory;
+        card.classList.toggle('is-hidden', !show);
+      });
+    });
+  });
+
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightbox-img');
+  var lbBadge = document.getElementById('lightbox-badge');
+  var lbTitle = document.getElementById('lightbox-title');
+  var lbDesc = document.getElementById('lightbox-desc');
+  var lbCounter = document.getElementById('lightbox-counter');
+  var lbClose = document.getElementById('lightbox-close');
+  var lbPrev = document.getElementById('lightbox-prev');
+  var lbNext = document.getElementById('lightbox-next');
+  var activeLightboxList = [];
+  var activeLightboxIdx = 0;
+  var lastLightboxTrigger = null;
+
+  function updateLightboxView() {
+    var card = activeLightboxList[activeLightboxIdx];
+    if (!card || !lbImg) return;
+    lbImg.src = card.getAttribute('data-full-src') || '';
+    lbImg.alt = card.getAttribute('data-title') || '';
+    if (lbBadge) lbBadge.textContent = card.getAttribute('data-badge') || '';
+    if (lbTitle) lbTitle.textContent = card.getAttribute('data-title') || '';
+    if (lbDesc) lbDesc.textContent = card.getAttribute('data-desc') || '';
+    if (lbCounter) {
+      lbCounter.textContent = (activeLightboxIdx + 1) + ' / ' + activeLightboxList.length;
+    }
+  }
+
+  function openLightboxFromCard(card) {
+    if (!lightbox) return;
+    lastLightboxTrigger = card;
+    activeLightboxList = visibleCards();
+    var idx = activeLightboxList.indexOf(card);
+    activeLightboxIdx = idx >= 0 ? idx : 0;
+    updateLightboxView();
+    lightbox.classList.add('is-open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (lbClose) lbClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove('is-open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === 'function') {
+      lastLightboxTrigger.focus();
+    }
+  }
+
+  function stepLightbox(delta) {
+    if (!activeLightboxList.length) return;
+    activeLightboxIdx = (activeLightboxIdx + delta + activeLightboxList.length) % activeLightboxList.length;
+    updateLightboxView();
+  }
+
+  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+  if (lbPrev) lbPrev.addEventListener('click', function () { stepLightbox(-1); });
+  if (lbNext) lbNext.addEventListener('click', function () { stepLightbox(1); });
+
+  if (lightbox) {
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+    lightbox.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        return;
+      }
+      if (e.key === 'ArrowLeft') {
+        stepLightbox(1);
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        stepLightbox(-1);
+        return;
+      }
+      if (e.key === 'Tab') {
+        var focusables = getFocusable(lightbox);
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
+  // 7. Dynamic release manifest binding with resilient validation & fallback
+  (function syncRostevaRelease() {
+    function applyFallbackLinks() {
+      document.querySelectorAll('[data-rosteva-download]').forEach(function (el) {
+        if (!el.getAttribute('href')) {
+          el.setAttribute('href', FALLBACK_RELEASE_URL);
+        }
+      });
+    }
+
+    function fetchManifest() {
+      var bust = Date.now();
+      var candidates = [
+        './update.json?t=' + bust,
+        REMOTE_MANIFEST_URL + '?t=' + bust
+      ];
+      var i = 0;
+      function tryNext() {
+        if (i >= candidates.length) {
+          return Promise.reject(new Error('Manifest unavailable'));
+        }
+        var url = candidates[i++];
+        return fetch(url, { cache: 'no-store' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .catch(tryNext);
+      }
+      return tryNext();
+    }
+
+    fetchManifest()
+      .then(function (data) {
+        if (!data || typeof data !== 'object' || Array.isArray(data)) {
+          applyFallbackLinks();
+          return;
+        }
+        if (typeof data.version === 'string' && data.version.trim()) {
+          var rawVersion = data.version.trim().replace(/^v/i, '');
+          var versionText = 'v' + rawVersion;
+          document.querySelectorAll('[data-rosteva-version]').forEach(function (el) {
+            el.textContent = versionText;
+          });
+          document.querySelectorAll('[data-rosteva-version-raw]').forEach(function (el) {
+            el.textContent = rawVersion;
+          });
+        }
+        var downloadUrl =
+          typeof data.downloadUrl === 'string' && /^https?:\/\//i.test(data.downloadUrl.trim())
+            ? data.downloadUrl.trim()
+            : FALLBACK_RELEASE_URL;
+        document.querySelectorAll('[data-rosteva-download]').forEach(function (el) {
+          el.setAttribute('href', downloadUrl);
+        });
+        if (typeof data.fileSizeBytes === 'number' && isFinite(data.fileSizeBytes) && data.fileSizeBytes > 0) {
+          var sizeMB = (data.fileSizeBytes / (1024 * 1024)).toFixed(1);
+          document.querySelectorAll('[data-rosteva-size]').forEach(function (el) {
+            el.textContent = sizeMB + ' ميجابايت';
+          });
+        }
+        if (typeof data.releaseDate === 'string' && data.releaseDate.trim()) {
+          var dateStr = data.releaseDate.trim();
+          document.querySelectorAll('[data-rosteva-date]').forEach(function (el) {
+            el.textContent = dateStr;
+          });
+        }
+      })
+      .catch(function () {
+        applyFallbackLinks();
+      });
+  })();
+})();

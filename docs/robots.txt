@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://automatechio.github.io/rosteva-releases/sitemap.xml

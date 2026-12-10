@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/rosteva_logo.png" width="96" alt="Rosteva Logo" />
+  <img src="docs/rosteva_logo.png" width="96" alt="Rosteva Logo" />
 </p>
 
 <h1 align="center">Rosteva — نظام إدارة جداول التمريض</h1>

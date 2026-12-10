@@ -1,10 +1,10 @@
 {
-    "version":  "1.1.1",
-    "releaseDate":  "2026-12-08",
+    "version":  "1.1.2",
+    "releaseDate":  "2026-12-10",
     "notes":  [
-                  "تسريع الفحص التلقائي الصامت للتحديثات ليعمل كل 4 ساعات عند توفر الإنترنت."
+                  "تعديل الثغرات."
               ],
-    "downloadUrl":  "https://github.com/automatechio/rosteva-releases/releases/download/v1.1.1/Rosteva_Setup_1.1.1.exe",
-    "sha256":  "1ac2547e115a142f78031de7678af83a745010bd7ff7e3965b094defc6bd5c17",
-    "fileSizeBytes":  12076398
+    "downloadUrl":  "https://github.com/automatechio/rosteva-releases/releases/download/v1.1.2/Rosteva_Setup_1.1.2.exe",
+    "sha256":  "e71c7e714363c54833610482085873d4cb9f9bbdfe19eade32561fa588ae93b4",
+    "fileSizeBytes":  12080856
 }

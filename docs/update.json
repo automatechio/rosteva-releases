@@ -1,10 +1,12 @@
 {
-    "version":  "1.1.2",
-    "releaseDate":  "2026-12-10",
+    "version":  "1.1.3",
+    "releaseDate":  "2026-12-11",
     "notes":  [
-                  "تعديل الثغرات."
+                  "تحديد الحد الأدنى المعتمد للنظام بوضوح (Windows 10 الإصدار 1607 فأحدث أو Windows 11 بنواة 64-bit) مع رسائل واضحة على الأنظمة غير المدعومة",
+                  "تضمين مكتبات التشغيل الأساسية وقاعدة البيانات داخل المثبّت والنسخة المحمولة ليعمل البرنامج فوراً بدون إنترنت أو صلاحيات مسؤول",
+                  "تعزيز أمان تحميل مكتبات التشغيل وقاعدة البيانات محلياً من مجلد البرنامج فقط"
               ],
-    "downloadUrl":  "https://github.com/automatechio/rosteva-releases/releases/download/v1.1.2/Rosteva_Setup_1.1.2.exe",
-    "sha256":  "e71c7e714363c54833610482085873d4cb9f9bbdfe19eade32561fa588ae93b4",
-    "fileSizeBytes":  12080856
+    "downloadUrl":  "https://github.com/automatechio/rosteva-releases/releases/download/v1.1.3/Rosteva_Setup_1.1.3.exe",
+    "sha256":  "39035b7bd0eb59b1a3e0474cb49c92910351ff20d7c9e8fad498c6e75cbe53b9",
+    "fileSizeBytes":  13634810
 }

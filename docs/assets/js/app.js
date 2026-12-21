@@ -148,7 +148,7 @@
       if (navigator.share) {
         navigator.share({
           title: 'Rosteva — برنامج إدارة جداول التمريض لويندوز',
-          text: 'جرّب Rosteva على جهاز Windows 10/11 (تجربة مجانية 14 يومًا بدون إنترنت):',
+          text: 'جرّب Rosteva على جهاز Windows 10/11 (تجربة مجانية 30 يومًا بدون إنترنت):',
           url: OFFICIAL_SITE_URL
         }).catch(function () {});
       } else {

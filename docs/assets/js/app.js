@@ -5,6 +5,18 @@
   var FALLBACK_RELEASE_URL = 'https://github.com/automatechio/rosteva-releases/releases/latest';
   var REMOTE_MANIFEST_URL = 'https://raw.githubusercontent.com/automatechio/rosteva-releases/main/update.json';
 
+  // Follow only the static migration links on the homepage, never guide sections.
+  if (document.querySelector('a.legacy-destination')) {
+    function followLegacyLink() {
+      var link = document.getElementById(window.location.hash.slice(1));
+      if (link && link.matches('a.legacy-destination')) {
+        window.location.replace(link.href);
+      }
+    }
+    window.addEventListener('hashchange', followLegacyLink);
+    followLegacyLink();
+  }
+
   // 1. Sticky navbar scroll elevation (avoid synchronous scrollY read on initial top load)
   var nav = document.getElementById('site-nav');
   if (nav) {
@@ -159,11 +171,24 @@
     });
   }
 
-  // 5. On-Demand Video Facade (defers MP4 players until user interaction)
+  // 5. On-Demand Video Facade (defers MP4 players & YouTube embeds until user interaction)
   document.querySelectorAll('.video-facade').forEach(function (facade) {
     var trigger = facade.querySelector('.video-facade-btn');
     if (!trigger) return;
     trigger.addEventListener('click', function () {
+      var ytId = facade.getAttribute('data-yt-id');
+      if (ytId) {
+        var iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(ytId) + '?autoplay=1&rel=0';
+        iframe.title = facade.getAttribute('data-video-label') || 'شرح عملي لبرنامج Rosteva';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        iframe.setAttribute('loading', 'eager');
+        iframe.className = 'video-embed-iframe';
+        facade.parentNode.replaceChild(iframe, facade);
+        return;
+      }
+
       var videoSrc = facade.getAttribute('data-video-src');
       var posterSrc = facade.getAttribute('data-poster-src');
       var width = facade.getAttribute('data-video-width') || '1582';
@@ -190,6 +215,204 @@
       facade.parentNode.replaceChild(video, facade);
     });
   });
+
+  // 5b. Accessible Interactive Feature Tabs (index.html)
+  document.querySelectorAll('[data-feature-tabs]').forEach(function (root) {
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    var panels = Array.prototype.slice.call(root.querySelectorAll('[role="tabpanel"]'));
+    if (!tabs.length || !panels.length) return;
+
+    function hydratePanelImages(panel) {
+      panel.querySelectorAll('img[data-defer-src]').forEach(function (img) {
+        var nextSrc = img.getAttribute('data-defer-src');
+        var nextSrcset = img.getAttribute('data-defer-srcset');
+        if (nextSrc) {
+          img.src = nextSrc;
+          img.removeAttribute('data-defer-src');
+        }
+        if (nextSrcset) {
+          img.srcset = nextSrcset;
+          img.removeAttribute('data-defer-srcset');
+        }
+      });
+    }
+
+    function activateTab(nextTab, moveFocus) {
+      var targetId = nextTab.getAttribute('aria-controls');
+      tabs.forEach(function (t) {
+        var selected = t === nextTab;
+        t.setAttribute('aria-selected', selected ? 'true' : 'false');
+        t.tabIndex = selected ? 0 : -1;
+      });
+      panels.forEach(function (p) {
+        var match = p.id === targetId;
+        p.hidden = !match;
+        if (match) hydratePanelImages(p);
+      });
+      if (moveFocus) nextTab.focus();
+    }
+
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener('click', function () {
+        activateTab(tab, false);
+      });
+      tab.addEventListener('keydown', function (e) {
+        var nextIndex = null;
+        // RTL reading order: ArrowLeft advances forward, ArrowRight goes back
+        if (e.key === 'ArrowLeft') {
+          nextIndex = (index + 1) % tabs.length;
+        } else if (e.key === 'ArrowRight') {
+          nextIndex = (index - 1 + tabs.length) % tabs.length;
+        } else if (e.key === 'Home') {
+          nextIndex = 0;
+        } else if (e.key === 'End') {
+          nextIndex = tabs.length - 1;
+        }
+        if (nextIndex !== null) {
+          e.preventDefault();
+          activateTab(tabs[nextIndex], true);
+        }
+      });
+    });
+  });
+
+  // 5c. Store-Ready Dual Download Switcher (+ optional mirrors)
+  function syncDownloadSwitcher(switcher, sourceConfig) {
+    var cfg = sourceConfig || switcher;
+    var enabled = cfg.getAttribute('data-store-enabled') === 'true';
+    var storeId = (cfg.getAttribute('data-store-id') || '9MVFV2GXL980').trim();
+    var customUrl = (cfg.getAttribute('data-store-url') || '').trim();
+    var publisher = (cfg.getAttribute('data-store-publisher') || 'AutomaTech.io').trim();
+    var storeHref = /^https?:\/\//i.test(customUrl)
+      ? customUrl
+      : 'https://apps.microsoft.com/detail/' + encodeURIComponent(storeId);
+
+    var nextAttr = enabled ? 'true' : 'false';
+    if (switcher !== cfg && switcher.getAttribute('data-store-enabled') !== nextAttr) {
+      switcher.setAttribute('data-store-enabled', nextAttr);
+    }
+    switcher.classList.toggle('is-store-enabled', enabled);
+
+    var storeBtn = switcher.querySelector('.switcher-store-btn');
+    var directBtn = switcher.querySelector('.switcher-direct-btn');
+    var fallbackRow = switcher.querySelector('.switcher-fallback-row');
+    var pubLabels = switcher.querySelectorAll('[data-store-publisher-label]');
+
+    pubLabels.forEach(function (el) {
+      el.textContent = publisher;
+    });
+    if (storeBtn) {
+      storeBtn.setAttribute('href', storeHref);
+      storeBtn.hidden = !enabled;
+    }
+    if (directBtn) {
+      directBtn.hidden = enabled;
+    }
+    if (fallbackRow) {
+      fallbackRow.hidden = !enabled;
+    }
+  }
+
+  function syncAllDownloadSwitchers() {
+    var primary = document.querySelector('[data-studio-slot="download-switcher"]');
+    var mirrors = Array.prototype.slice.call(
+      document.querySelectorAll('[data-switcher-mirror="download-switcher"]')
+    );
+    if (primary) {
+      syncDownloadSwitcher(primary, primary);
+      mirrors.forEach(function (m) {
+        syncDownloadSwitcher(m, primary);
+      });
+    } else {
+      mirrors.forEach(function (m) {
+        syncDownloadSwitcher(m, m);
+      });
+    }
+  }
+
+  syncAllDownloadSwitchers();
+  var primarySwitcher = document.querySelector('[data-studio-slot="download-switcher"]');
+  if (primarySwitcher && typeof MutationObserver === 'function') {
+    var switcherObserver = new MutationObserver(syncAllDownloadSwitchers);
+    switcherObserver.observe(primarySwitcher, {
+      attributes: true,
+      attributeFilter: ['data-store-enabled', 'data-store-id', 'data-store-url', 'data-store-publisher']
+    });
+  }
+
+  // 5d. On-Demand YouTube Demo Modal (0 upfront network requests, stops playback on close)
+  var ytModal = document.getElementById('youtube-demo-modal');
+  var ytModalFrame = document.getElementById('youtube-modal-frame');
+  var ytModalClose = document.getElementById('youtube-modal-close');
+  var ytTriggers = Array.prototype.slice.call(document.querySelectorAll('[data-yt-modal-open]'));
+  var lastYtTrigger = null;
+
+  function openYtModal(trigger) {
+    if (!ytModal || !ytModalFrame) return;
+    lastYtTrigger = trigger || document.activeElement;
+    var ytId = (trigger && trigger.getAttribute('data-yt-id')) || 'eULrs4QbSMM';
+    ytModalFrame.innerHTML = '';
+    var iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(ytId) + '?autoplay=1&rel=0';
+    iframe.title = 'شرح عملي لبرنامج Rosteva بالصوت العربي';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.allowFullscreen = true;
+    iframe.className = 'video-embed-iframe';
+    ytModalFrame.appendChild(iframe);
+
+    ytModal.classList.add('is-open');
+    ytModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (ytModalClose) ytModalClose.focus();
+  }
+
+  function closeYtModal() {
+    if (!ytModal || !ytModalFrame) return;
+    var existingIframe = ytModalFrame.querySelector('iframe');
+    if (existingIframe) {
+      existingIframe.src = '';
+    }
+    ytModalFrame.innerHTML = '';
+    ytModal.classList.remove('is-open');
+    ytModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastYtTrigger && typeof lastYtTrigger.focus === 'function') {
+      lastYtTrigger.focus();
+    }
+  }
+
+  if (ytModal) {
+    ytTriggers.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        openYtModal(btn);
+      });
+    });
+    if (ytModalClose) ytModalClose.addEventListener('click', closeYtModal);
+    ytModal.addEventListener('click', function (e) {
+      if (e.target === ytModal || e.target.hasAttribute('data-modal-backdrop')) {
+        closeYtModal();
+      }
+    });
+    ytModal.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeYtModal();
+        return;
+      }
+      if (e.key === 'Tab') {
+        var focusables = getFocusable(ytModal);
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
 
   // 6. Progressive Gallery Disclosure (true on-demand loading) + Filter + Lightbox
   var galleryGrid = document.getElementById('gallery-grid');

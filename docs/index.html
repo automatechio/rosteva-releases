@@ -49,7 +49,7 @@
     "alternateName": ["Rosteva", "روستيفا لإدارة جداول التمريض"],
     "operatingSystem": "Windows 10, Windows 11 (64-bit)",
     "applicationCategory": "BusinessApplication",
-    "description": "برنامج روستيفا Rosteva لتنظيم شيفتات وجداول التمريض على الكمبيوتر، وحساب ساعات العمل وبدل الراحات ومتابعة التغطية اليومية وتصدير التقارير PDF وExcel بدون إنترنت مع تجربة مجانية لمدة 30 يومًا، وتفعيل مدى الحياة على جهاز واحد بدفعة واحدة تبدأ من 250 جنيهًا.",
+    "description": "برنامج روستيفا Rosteva لتنظيم شيفتات وجداول التمريض على الكمبيوتر، وحساب ساعات العمل وبدل الراحات ومتابعة التغطية اليومية وتصدير التقارير PDF وExcel بدون إنترنت مع تجربة مجانية لمدة 30 يومًا.",
     "inLanguage": "ar",
     "url": "https://automatechio.github.io/rosteva-releases/",
     "downloadUrl": "https://github.com/automatechio/rosteva-releases/releases/latest",
@@ -65,7 +65,7 @@
 <body>
   <a class="skip-link" href="#main-content">انتقل إلى المحتوى الرئيسي</a>
 
-  <!-- Header Navigation -->
+  <!-- Header Navigation (5 focused links) -->
   <header id="site-nav" class="site-nav">
     <div class="container nav-inner">
       <a href="#top" class="brand-link">
@@ -78,14 +78,12 @@
       </a>
 
       <nav aria-label="التنقل الرئيسي">
-        <ul class="nav-links">
+        <ul class="nav-links" data-studio-slot="nav-links">
+          <li><a href="#top" aria-current="page">الرئيسية</a></li>
           <li><a href="#features">المميزات</a></li>
-          <li><a href="#gallery">صور البرنامج</a></li>
-          <li><a href="#tutorials">الشروحات</a></li>
-          <li><a href="#trial">التجربة المجانية</a></li>
-          <li><a href="#founder">عن المطور</a></li>
-          <li><a href="#faq">الأسئلة الشائعة</a></li>
-          <li><a href="./blog/index.html">الأدلة والمقالات</a></li>
+          <li><a href="./guide.html">دليل البرنامج</a></li>
+          <li><a href="./blog/index.html">المدونة</a></li>
+          <li><a href="#trial">التحميل</a></li>
         </ul>
       </nav>
 
@@ -125,13 +123,12 @@
         </button>
       </div>
       <ul class="mobile-drawer-links">
+        <li><a href="#top">الرئيسية</a></li>
         <li><a href="#features">المميزات</a></li>
-        <li><a href="#gallery">صور البرنامج</a></li>
-        <li><a href="#tutorials">الشروحات</a></li>
-        <li><a href="#trial">التجربة المجانية</a></li>
-        <li><a href="#founder">عن المطور</a></li>
-        <li><a href="#faq">الأسئلة الشائعة</a></li>
-        <li><a href="./blog/index.html">الأدلة والمقالات</a></li>
+        <li><a href="./guide.html">دليل البرنامج</a></li>
+        <li><a href="./blog/index.html">المدونة</a></li>
+        <li><a href="#trial">التحميل</a></li>
+        <li><a href="./privacy.html">سياسة الخصوصية</a></li>
       </ul>
       <div style="margin-top:auto; padding-top:1rem; display:grid; gap:0.5rem;">
         <a href="#mobile-windows-notice" data-cta-id="mobile-drawer-download" class="btn btn--primary">حفظ رابط التحميل للكمبيوتر</a>
@@ -148,8 +145,15 @@
   </div>
 
   <main id="main-content">
+    <!-- Old bookmarks and published blog links. Keep usable without JavaScript. -->
+    <a class="legacy-destination btn btn--primary" id="gallery" href="./guide.html#gallery">انتقل إلى صور البرنامج</a>
+    <a class="legacy-destination btn btn--primary" id="tutorials" href="./guide.html#tutorials">انتقل إلى شروحات البرنامج</a>
+    <a class="legacy-destination btn btn--primary" id="demo" href="./guide.html#tutorials">شاهد شرح البرنامج</a>
+    <a class="legacy-destination btn btn--primary" id="comparison" href="./guide.html#comparison">شاهد المقارنة مع Excel</a>
+    <a class="legacy-destination btn btn--primary" id="guides" href="./blog/index.html">اقرأ الأدلة والمقالات</a>
+    <a class="legacy-destination btn btn--primary" id="cta-final" href="#trial">انتقل إلى تحميل البرنامج</a>
     <!-- 1. Hero Section -->
-    <section id="top" class="hero">
+    <section id="top" class="hero" data-studio-slot="hero">
       <div class="container">
         <div class="hero-copy">
           <div class="hero-badge">
@@ -164,29 +168,67 @@
           </h1>
 
           <p class="hero-desc">
-            برنامج روستيفا (<span class="ltr-inline">Rosteva</span>) تطبيق سطح مكتب لويندوز لتنظيم شيفتات وجداول التمريض، يساعد مشرفي التمريض على حساب ساعات العمل، إدارة بدل الراحات، ومتابعة التغطية اليومية من مكان واحد.
+            برنامج روستيفا (<span class="ltr-inline">Rosteva</span>) تطبيق سطح مكتب لويندوز لتنظيم شيفتات وجداول التمريض بدون إنترنت — يساعدك على حساب الساعات، متابعة بدل الراحات، ضبط التغطية اليومية، وتصدير الجداول <span class="ltr-inline">PDF</span> و<span class="ltr-inline">Excel</span>.
           </p>
 
-          <div id="download-box" class="hero-ctas desktop-only-cta">
-            <a href="https://github.com/automatechio/rosteva-releases/releases/latest"
-               data-rosteva-download
-               data-cta-id="hero-download"
-               class="btn btn--primary btn--lg">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/></svg>
-              <span>تحميل النسخة التجريبية</span>
-            </a>
-            <a href="#demo" data-cta-id="hero-watch-demo" class="btn btn--outline btn--lg">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-              <span>شوف البرنامج وهو شغال</span>
-            </a>
+          <!-- Store-Ready Dual Download Switcher -->
+          <div id="download-box"
+               class="download-switcher desktop-only-cta"
+               data-studio-slot="download-switcher"
+               data-store-enabled="false"
+               data-store-id="9MVFV2GXL980"
+               data-store-url=""
+               data-store-publisher="AutomaTech.io">
+            <div class="switcher-primary-row">
+              <a href="https://apps.microsoft.com/detail/9MVFV2GXL980"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 data-cta-id="hero-store-download"
+                 class="btn btn--primary btn--lg switcher-store-btn"
+                 hidden>
+                <svg class="v-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 3h8.5v8.5H3V3zm9.5 0H21v8.5h-8.5V3zM3 12.5h8.5V21H3v-8.5zm9.5 0H21V21h-8.5v-8.5z"/></svg>
+                <span class="switcher-btn-text">
+                  <span>التحميل من Microsoft Store</span>
+                  <span class="switcher-store-sub">الناشر الرسمي <span class="ltr-inline" data-store-publisher-label>AutomaTech.io</span></span>
+                </span>
+              </a>
+
+              <a href="https://github.com/automatechio/rosteva-releases/releases/latest"
+                 data-rosteva-download
+                 data-cta-id="hero-download"
+                 class="btn btn--primary btn--lg switcher-direct-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/></svg>
+                <span>تحميل Rosteva لويندوز</span>
+              </a>
+
+              <button type="button"
+                      data-yt-modal-open
+                      data-yt-id="eULrs4QbSMM"
+                      data-cta-id="hero-watch-demo"
+                      class="btn btn--outline btn--lg switcher-demo-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span>شاهد البرنامج أثناء العمل</span>
+              </button>
+            </div>
+
+            <p class="switcher-fallback-row" hidden>
+              جهازك مفيهوش Microsoft Store؟
+              <a href="https://github.com/automatechio/rosteva-releases/releases/latest"
+                 data-rosteva-download
+                 data-cta-id="hero-direct-fallback">حمّل ملف التثبيت المباشر</a>
+            </p>
           </div>
 
           <div class="mobile-hero-actions">
-            <a href="#demo" class="btn btn--primary">
+            <button type="button"
+                    data-yt-modal-open
+                    data-yt-id="eULrs4QbSMM"
+                    data-cta-id="mobile-hero-watch-demo"
+                    class="btn btn--primary">
               <svg class="v-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg>
-              شوف البرنامج
-            </a>
-            <a href="#mobile-windows-notice" class="btn btn--outline">احفظ رابط التحميل</a>
+              شاهد البرنامج أثناء العمل
+            </button>
+            <a href="#mobile-windows-notice" data-cta-id="mobile-hero-save-link" class="btn btn--outline">احفظ رابط التحميل</a>
           </div>
 
           <ul class="trust-strip" aria-label="ملخص التشغيل والتجربة">
@@ -195,23 +237,19 @@
               <span>تجربة مجانية 30 يومًا</span>
             </li>
             <li>
-              <svg class="v-icon brand-windows" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M0 0h11v11H0zm13 0h11v11H13zM0 13h11v11H0zm13 0h11v11H13z"/></svg>
-              <span class="ltr-inline">Windows 10 / 11 (64-bit)</span>
-            </li>
-            <li>
-              <svg class="v-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M4 10a12 12 0 0 1 3-2m3-2a15 15 0 0 1 11 4M7 14a8 8 0 0 1 4-2m4 0 2 2m-7 3a3 3 0 0 1 4 0"/><circle cx="12" cy="20" r=".5"/></svg>
-              <span>يعمل بدون إنترنت</span>
-            </li>
-            <li>
               <svg class="v-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3"/></svg>
-              <span>بدون حساب أو بيانات دفع</span>
+              <span>بدون تسجيل حساب</span>
+            </li>
+            <li>
+              <svg class="v-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M2 20h20"/></svg>
+              <span>بياناتك على جهازك</span>
             </li>
           </ul>
 
           <p class="release-meta-line">
             الحجم: <strong data-rosteva-size>—</strong>
             &bull; تاريخ الإصدار: <strong class="ltr-inline" data-rosteva-date>—</strong>
-            &bull; بياناتك محفوظة محليًا على جهازك
+            &bull; يعمل بدون إنترنت بالكامل
           </p>
         </div>
 
@@ -244,9 +282,9 @@
             <svg class="v-icon brand-windows" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M0 0h11v11H0zm13 0h11v11H13zM0 13h11v11H0zm13 0h11v11H13z"/></svg>
             البرنامج مخصص لأجهزة Windows
           </h2>
-          <p>تقدر تشوف الفيديو دلوقتي، أو تحفظ الرابط وتفتحه على الكمبيوتر لتنزيل النسخة التجريبية.</p>
+          <p>تقدر تشوف الشرح التوضيحي دلوقتي، أو تحفظ الرابط وتفتحه على الكمبيوتر لتنزيل النسخة التجريبية.</p>
           <div class="mobile-companion-actions">
-            <a href="#demo" data-cta-id="mobile-watch-demo" class="btn btn--primary">شوف الفيديو التوضيحي</a>
+            <button type="button" data-yt-modal-open data-yt-id="eULrs4QbSMM" data-cta-id="mobile-watch-demo" class="btn btn--primary">شاهد البرنامج أثناء العمل</button>
             <button type="button" id="copy-download-link" data-cta-id="mobile-copy-link" class="btn btn--outline">نسخ رابط التحميل للكمبيوتر</button>
             <button type="button" id="share-download-link" data-cta-id="mobile-share-link" class="btn btn--outline">مشاركة الرابط</button>
             <a href="https://wa.me/201002686720?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20Rosteva"
@@ -263,739 +301,204 @@
       </div>
     </section>
 
-    <!-- 2. Product Demonstration Video (On-Demand Facade) -->
-    <section id="demo" class="section section--white">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">شوف Rosteva شغال إزاي في أقل من دقيقة</h2>
-          <p class="section-subtitle">
-            لقطة فعلية من داخل البرنامج من أول إعداد القسم لحد طباعة الجدول.
-          </p>
-        </div>
-
-        <div class="demo-grid">
-          <div class="video-shell">
-            <div class="video-facade"
-                 data-video-src="./assets/videos/01-hero-full-tour.mp4"
-                 data-poster-src="./assets/images/posters/01-hero-full-tour-poster.webp"
-                 data-video-width="1582"
-                 data-video-height="854"
-                 data-video-label="فيديو توضيحي لجولة كاملة داخل برنامج Rosteva">
-              <img src="./assets/images/posters/01-hero-full-tour-poster-800.webp"
-                   srcset="./assets/images/posters/01-hero-full-tour-poster-800.webp 800w, ./assets/images/posters/01-hero-full-tour-poster.webp 1582w"
-                   sizes="(max-width: 768px) 92vw, 680px"
-                   alt="لقطة معاينة لفيديو الجولة الكاملة في برنامج Rosteva"
-                   width="1582"
-                   height="854"
-                   loading="lazy">
-              <button type="button" class="video-facade-btn" aria-label="تشغيل الفيديو التوضيحي للبرنامج">
-                <span class="video-play-circle" aria-hidden="true">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
-                </span>
-                <span class="video-play-pill">تشغيل الجولة التوضيحية (54 ثانية)</span>
-              </button>
-              <noscript><a href="./assets/videos/01-hero-full-tour.mp4" class="video-noscript-link">تشغيل / تنزيل الفيديو التوضيحي</a></noscript>
-            </div>
-            <div class="video-caption-bar">
-              <span>الإعداد &rarr; بناء الجدول &rarr; التصدير</span>
-              <span class="silent-badge">فيديو صامت بدون صوت</span>
-            </div>
-          </div>
-
-          <div>
-            <h3 style="margin:0 0 0.65rem; font-family:var(--font-display); font-size:1.35rem; color:var(--navy);">
-              دورة العمل كاملة في شاشة واضحة
-            </h3>
-            <ul class="demo-points">
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>إدخال بيانات القسم وقواعد الساعات والتغطية أول مرة.</span>
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>إضافة الفريق ومعاينة الاقتراح التلقائي للجدول قبل اعتماده.</span>
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>مراجعة تفاصيل كل ممرض وتصدير الجدول بصيغة PDF أو Excel.</span>
-              </li>
-            </ul>
-            <a href="#tutorials" class="btn btn--outline">شروحات باقي الأدوات</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Primary & Secondary Features -->
+    <!-- 2. Interactive 4-Tab Features Section -->
     <section id="features" class="section section--tinted">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">كل اللي محتاجه عشان تطلّع جدول مظبوط</h2>
+          <h2 class="section-title">دورة عمل واضحة من التجهيز للطباعة</h2>
           <p class="section-subtitle">
-            التحكم دايمًا في إيدك، والبرنامج بيساعدك بالحسابات والاقتراحات وتنبيهات العجز.
+            أربع خطوات بسيطة تخلّص جدول القسم من غير حسابات متكررة — والتحكم دايمًا في إيدك.
           </p>
         </div>
 
-        <!-- Three Primary Features -->
-        <div class="feature-spotlights">
-          <article class="feature-row">
-            <div class="feature-row-media">
-              <img src="./assets/images/screens/04-auto-generate-dialog.webp"
-                   srcset="./assets/images/screens/04-auto-generate-dialog-800.webp 800w, ./assets/images/screens/04-auto-generate-dialog.webp 1600w"
-                   sizes="(max-width: 768px) 92vw, 560px"
-                   alt="نافذة اقتراح الجدول التلقائي والمعاينة في برنامج Rosteva"
-                   width="1600"
-                   height="1000"
-                   loading="lazy">
-            </div>
-            <div>
-              <div class="feature-head">
-                <span class="feature-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg>
-                </span>
-                <h3>تنظيم الشيفتات بذكاء</h3>
-              </div>
-              <p>
-                اقتراحات تلقائية تساعدك في توزيع الشيفتات، مع إمكانية المراجعة والتعديل قبل الاعتماد.
-              </p>
-            </div>
-          </article>
+        <div class="feature-tabs-shell" data-feature-tabs data-studio-slot="feature-tabs">
+          <div class="feature-tablist" role="tablist" aria-label="خطوات العمل في Rosteva">
+            <button type="button"
+                    role="tab"
+                    id="tab-team"
+                    aria-controls="panel-team"
+                    aria-selected="true"
+                    tabindex="0"
+                    class="feature-tab-btn">
+              <span class="feature-tab-num" aria-hidden="true">1</span>
+              <span>جهّز فريقك</span>
+            </button>
+            <button type="button"
+                    role="tab"
+                    id="tab-build"
+                    aria-controls="panel-build"
+                    aria-selected="false"
+                    tabindex="-1"
+                    class="feature-tab-btn">
+              <span class="feature-tab-num" aria-hidden="true">2</span>
+              <span>ابنِ الروستر</span>
+            </button>
+            <button type="button"
+                    role="tab"
+                    id="tab-review"
+                    aria-controls="panel-review"
+                    aria-selected="false"
+                    tabindex="-1"
+                    class="feature-tab-btn">
+              <span class="feature-tab-num" aria-hidden="true">3</span>
+              <span>راجع التغطية</span>
+            </button>
+            <button type="button"
+                    role="tab"
+                    id="tab-export"
+                    aria-controls="panel-export"
+                    aria-selected="false"
+                    tabindex="-1"
+                    class="feature-tab-btn">
+              <span class="feature-tab-num" aria-hidden="true">4</span>
+              <span>صدّر جدولك</span>
+            </button>
+          </div>
 
-          <article class="feature-row feature-row--reverse">
-            <div class="feature-row-media">
-              <img src="./assets/images/screens/02-nurse-inspector-panel.webp"
-                   srcset="./assets/images/screens/02-nurse-inspector-panel-800.webp 800w, ./assets/images/screens/02-nurse-inspector-panel.webp 1600w"
-                   sizes="(max-width: 768px) 92vw, 560px"
-                   alt="لوحة متابعة بدل الراحات ورصيد التسوية للممرض في Rosteva"
-                   width="1600"
-                   height="1000"
-                   loading="lazy">
-            </div>
-            <div>
-              <div class="feature-head">
-                <span class="feature-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                </span>
-                <h3>إدارة الإجازات وبدل الراحات</h3>
+          <div role="tabpanel" id="panel-team" aria-labelledby="tab-team" class="feature-tab-panel">
+            <div class="feature-panel-grid">
+              <div class="feature-panel-media">
+                <img src="./assets/images/screens/07-staff-management.webp"
+                     srcset="./assets/images/screens/07-staff-management.webp 1600w"
+                     sizes="(max-width: 768px) 92vw, 600px"
+                     alt="شاشة إدارة فريق التمريض والأقسام وقواعد العمل في برنامج Rosteva"
+                     width="1600"
+                     height="1000"
+                     loading="lazy">
               </div>
-              <p>
-                تابع طلبات الفريق وأرصدة الراحات من مكان واحد، مع فصل واضح بين الراحات الصالحة للجدول ورصيد التسوية المالية.
-              </p>
+              <div class="feature-panel-copy">
+                <h3>إعداد الأقسام والفريق وقواعد العمل</h3>
+                <p>سجّل بيانات كل قسم وفريق التمريض ومسميات الشيفتات وساعاتها ومطلوب التغطية اليومي مرة واحدة.</p>
+                <ul class="feature-bullets">
+                  <li>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span>إدارة أكثر من قسم ولكل قسم جدوله وفريقه وقواعده المستقلة.</span>
+                  </li>
+                  <li>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span>إضافة جماعية سريعة للأسماء مع ترتيب مرن بالسحب والإفلات.</span>
+                  </li>
+                  <li>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span>تخصيص رموز وساعات الشيفتات وأيام الأسبوع واستثناءات التواريخ.</span>
+                  </li>
+                </ul>
+              </div>
             </div>
-          </article>
+          </div>
 
-          <article class="feature-row">
-            <div class="feature-row-media">
-              <img src="./assets/images/screens/08-statistics-fairness.webp"
-                   srcset="./assets/images/screens/08-statistics-fairness-800.webp 800w, ./assets/images/screens/08-statistics-fairness.webp 1600w"
-                   sizes="(max-width: 768px) 92vw, 560px"
-                   alt="شاشة الإحصائيات ومقارنة الساعات وتغطية القسم في Rosteva"
-                   width="1600"
-                   height="1000"
-                   loading="lazy">
-            </div>
-            <div>
-              <div class="feature-head">
-                <span class="feature-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 16v-4m5 4V7m5 9v-6"/></svg>
-                </span>
-                <h3>متابعة التغطية وتوزيع الساعات</h3>
+          <div role="tabpanel" id="panel-build" aria-labelledby="tab-build" class="feature-tab-panel" hidden>
+            <div class="feature-panel-grid">
+              <div class="feature-panel-media">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                     data-defer-src="./assets/images/screens/04-auto-generate-dialog-800.webp"
+                     data-defer-srcset="./assets/images/screens/04-auto-generate-dialog-800.webp 800w, ./assets/images/screens/04-auto-generate-dialog.webp 1600w"
+                     sizes="(max-width: 768px) 92vw, 600px"
+                     alt="نافذة الاقتراح التلقائي والمعاينة الفورية للجدول قبل الاعتماد في Rosteva"
+                     width="1600"
+                     height="1000">
               </div>
-              <p>
-                راجع احتياجات القسم وتوزيع ساعات العمل بين أفراد الفريق، مع تنبيه فوري عند وجود أي نقص في تغطية الشيفتات.
-              </p>
+              <div class="feature-panel-copy">
+                <h3>بناء الجدول بالاقتراح التلقائي أو يدويًا</h3>
+                <p>ثبّت الإجازات والشيفتات المطلوبة بيدك، أو اطلب اقتراحًا تلقائيًا للشهر كله أو للفراغات مع معاينة النتيجة قبل الاعتماد.</p>
+                <ul class="feature-bullets">
+                  <li>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span>يحافظ على اختياراتك اليدوية والإجازات دون تغييرها أثناء الملء الذكي.</span>
+                  </li>
+                  <li>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span>أدوات سريعة مثل التلوين وتكرار الأسبوع (السبت – الجمعة) بضغطة.</span>
+                  </li>
+                  <li>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span>تحديد أولوية صرف بدل الراحات المرحّلة أو الشهر الحالي في الاقتراح.</span>
+                  </li>
+                </ul>
+              </div>
             </div>
-          </article>
+          </div>
+
+          <div role="tabpanel" id="panel-review" aria-labelledby="tab-review" class="feature-tab-panel" hidden>
+            <div class="feature-panel-grid">
+              <div class="feature-panel-media">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                     data-defer-src="./assets/images/screens/08-statistics-fairness-800.webp"
+                     data-defer-srcset="./assets/images/screens/08-statistics-fairness-800.webp 800w, ./assets/images/screens/08-statistics-fairness.webp 1600w"
+                     sizes="(max-width: 768px) 92vw, 600px"
+                     alt="لوحة الإحصائيات ومقارنة الساعات وتوازن العمل وبدل الراحات في Rosteva"
+                     width="1600"
+                     height="1000">
+              </div>
+              <div class="feature-panel-copy">
+                <h3>متابعة التغطية اليومية وتوازن الراحات</h3>
+                <p>راجع حالة تغطية كل شيفت في كل يوم فورًا، وتابع ساعات الفريق والراحات المتاحة ورصيد التسوية المالية من شاشة واحدة.</p>
+                <ul class="feature-bullets">
+                  <li>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span>تنبيه فوري عند أي نقص في تغطية اليوم أو تعارض بعد السهر.</span>
+                  </li>
+                  <li>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span>فصل واضح بين الراحات الصالحة للجدول ورصيد التسوية المالية لكل ممرض.</span>
+                  </li>
+                  <li>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span>وضع «عرض فقط» لحماية الجدول المعتمد من أي تعديل بالخطأ.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="panel-export" aria-labelledby="tab-export" class="feature-tab-panel" hidden>
+            <div class="feature-panel-grid">
+              <div class="feature-panel-media">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                     data-defer-src="./assets/images/screens/10-export-backup-dialog.webp"
+                     sizes="(max-width: 768px) 92vw, 600px"
+                     alt="نافذة تصدير الجداول بصيغة PDF وExcel والنسخ الاحتياطي المحلي في Rosteva"
+                     width="1600"
+                     height="1000">
+              </div>
+              <div class="feature-panel-copy">
+                <h3>طباعة PDF وExcel ونسخ احتياطي على جهازك</h3>
+                <p>اطلع بجدول رسمي جاهز للطباعة أو المراجعة الإدارية في خطوة واحدة، واحفظ نسخة احتياطية كاملة لقسم واحد أو لكل الأقسام.</p>
+                <ul class="feature-bullets">
+                  <li>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span>ملف <span class="ltr-inline">PDF</span> عربي أفقي منسق بدليل الألوان وخانات التوقيعات الرسمية.</span>
+                  </li>
+                  <li>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span>ملف <span class="ltr-inline">Excel</span> منظم يضم الجدول والإحصائيات والتغطية اليومية.</span>
+                  </li>
+                  <li>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span>بياناتك محفوظة محليًا على جهازك بدون إنترنت مع نسخ احتياطي واسترجاع بسهولة.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <!-- Six Compact Secondary Features (Icon Cards, No Heavy Screenshots) -->
-        <div class="secondary-features-grid">
-          <article class="feature-card">
-            <div class="feature-head" style="margin-bottom:0;">
-              <span class="feature-icon" aria-hidden="true">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/></svg>
-              </span>
-              <h3>إدارة أكتر من قسم</h3>
-            </div>
-            <p>نظّم كل قسم بفريقه وجداوله المستقلة، وبدّل بينهم بسهولة من نفس الشاشة.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-head" style="margin-bottom:0;">
-              <span class="feature-icon" aria-hidden="true">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M3 12h3m12 0h3M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/><circle cx="12" cy="12" r="4"/></svg>
-              </span>
-              <h3>تخصيص قواعد العمل</h3>
-            </div>
-            <p>عدّل أسماء الشيفتات وساعاتها ومطلوب التغطية اليومي حسب نظام مستشفاك.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-head" style="margin-bottom:0;">
-              <span class="feature-icon" aria-hidden="true">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>
-              </span>
-              <h3>حفظ البيانات والنسخ الاحتياطي</h3>
-            </div>
-            <p>بياناتك محفوظة على جهازك، وتقدر تعمل نسخة احتياطية وتسترجعها وقت ما تحتاج.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-head" style="margin-bottom:0;">
-              <span class="feature-icon" aria-hidden="true">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8m-8 4h6"/></svg>
-              </span>
-              <h3>جداول جاهزة للطباعة والمشاركة</h3>
-            </div>
-            <p>صدّر جدولك بصيغة PDF أو Excel، واطبعه أو شاركه بسهولة.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-head" style="margin-bottom:0;">
-              <span class="feature-icon" aria-hidden="true">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M4 10a12 12 0 0 1 3-2m3-2a15 15 0 0 1 11 4M7 14a8 8 0 0 1 4-2m4 0 2 2m-7 3a3 3 0 0 1 4 0"/><circle cx="12" cy="20" r=".5"/></svg>
-              </span>
-              <h3>العمل بدون إنترنت</h3>
-            </div>
-            <p>إعداد الجداول والحسابات والتصدير كلها بتشتغل على جهازك بدون اتصال بالإنترنت.</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-head" style="margin-bottom:0;">
-              <span class="feature-icon" aria-hidden="true">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M2 20h20"/></svg>
-              </span>
-              <h3>حفظ البيانات على الجهاز</h3>
-            </div>
-            <p>كل جداول القسم وبيانات الفريق بتفضل على جهازك الشخصي فقط بدون رفع على أي سيرفرات.</p>
-          </article>
+        <div class="feature-guide-link-row">
+          <a href="./guide.html" class="btn btn--outline" data-cta-id="features-open-guide">
+            <span>شوف كل الصور والفيديوهات ومقارنة Excel في دليل البرنامج</span>
+            <svg class="v-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- 4. Comparison with Paper or Excel -->
-    <section id="comparison" class="section section--white">
+    <!-- 3. Evergreen 30-Day Free Trial (Zero Pricing) -->
+    <section id="trial" class="section section--white" data-studio-slot="trial">
       <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">الفرق عن الورق أو Excel العادي</h2>
-          <p class="section-subtitle">
-            Excel أداة قوية ومرنة، لكن طبيعة نوبتجيات التمريض محتاجة قواعد جاهزة توفّر الحسابات المتكررة.
-          </p>
-        </div>
-
-        <div class="comparison-grid">
-          <article class="compare-card compare-card--excel">
-            <h3>الورق أو Excel العام</h3>
-            <ul class="compare-list">
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M9 12h6"/></svg>
-                <span>حساب ساعات كل شيفت ومراجعة تغطية اليوم بيحتاج معادلات ومراجعة يدوية.</span>
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M9 12h6"/></svg>
-                <span>متابعة تواريخ استحقاق بدل الراحات وصلاحيتها بتتم يدويًا.</span>
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M9 12h6"/></svg>
-                <span>تظبيط شكل الطباعة والتوقيعات بياخد وقت إضافي مع تغير عدد الفريق.</span>
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M9 12h6"/></svg>
-                <span>أي تعديل سريع بالخطأ على خلية ممكن يغيّر معادلة أو رقم قديم.</span>
-              </li>
-            </ul>
-          </article>
-
-          <article class="compare-card compare-card--rosteva">
-            <h3>مع برنامج Rosteva</h3>
-            <ul class="compare-list">
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#168C88" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>مجهّز لشيفتات التمريض (صباحي، نبطشية، لونج، وسهر) وحساب التغطية تلقائيًا.</span>
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#168C88" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>يربط كل بدل راحة بتاريخه ويفصل بين الراحات المتاحة للجدول ورصيد التسوية المالية.</span>
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#168C88" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>تصدير جاهز لملف PDF عربي بالتوقيعات أو ملف Excel منظم في خطوة واحدة.</span>
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#168C88" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>وضع <strong>عرض فقط</strong> يحمي الجدول الجاهز من التعديل غير المقصود وقت المراجعة.</span>
-              </li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Progressive Screenshot Gallery (4 Initial + On-Demand Template) -->
-    <section id="gallery" class="section section--tinted">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">شاشات من داخل البرنامج</h2>
-          <p class="section-subtitle">
-            لقطات حقيقية ببيانات عرض افتراضية — اضغط على أي صورة للتكبير.
-          </p>
-        </div>
-
-        <div class="gallery-tabs" role="group" aria-label="تصفية لقطات الشاشة حسب الفئة">
-          <button type="button" class="gallery-tab" data-filter="all" aria-pressed="true">الكل (16)</button>
-          <button type="button" class="gallery-tab" data-filter="roster" aria-pressed="false">الروستر والتوزيع (6)</button>
-          <button type="button" class="gallery-tab" data-filter="rests" aria-pressed="false">الراحات والإحصائيات (3)</button>
-          <button type="button" class="gallery-tab" data-filter="exports" aria-pressed="false">التقارير والتصدير (4)</button>
-          <button type="button" class="gallery-tab" data-filter="settings" aria-pressed="false">الإعدادات والاختصارات (3)</button>
-        </div>
-
-        <div class="gallery-grid" id="gallery-grid">
-          <!-- Initial 4 Representative Screenshots -->
-          <button type="button" class="gallery-card" data-category="roster"
-                  data-full-src="./assets/images/screens/01-generated-roster.webp"
-                  data-badge="الروستر والتوزيع"
-                  data-title="الجدول الشهري الرئيسي"
-                  data-desc="عرض شهري بأسماء الفريق وساعات كل ممرض وتواريخ بدل الراحات ومؤشرات التغطية أسفل الجدول.">
-            <span class="gallery-thumb"><span class="gallery-zoom"><svg class="v-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg></span>
-              <img src="./assets/images/screens/01-generated-roster-800.webp"
-                   srcset="./assets/images/screens/01-generated-roster-800.webp 800w, ./assets/images/screens/01-generated-roster.webp 1600w"
-                   sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 280px"
-                   alt="الجدول الشهري الرئيسي"
-                   width="1600"
-                   height="1000"
-                   loading="lazy">
-            </span>
-            <span class="gallery-body">
-              <span class="gallery-badge">الروستر والتوزيع</span>
-              <span class="gallery-title">الجدول الشهري الرئيسي</span>
-              <span class="gallery-desc">متابعة الورديات والراحات والتغطية في شاشة واحدة.</span>
-            </span>
-          </button>
-
-          <button type="button" class="gallery-card" data-category="roster"
-                  data-full-src="./assets/images/screens/04-auto-generate-dialog.webp"
-                  data-badge="الروستر والتوزيع"
-                  data-title="الاقتراح التلقائي والمعاينة"
-                  data-desc="اختيار ملء ذكي للفراغات أو شهر كامل مع تحديد أولوية الراحات ومعاينة النتيجة قبل الاعتماد.">
-            <span class="gallery-thumb"><span class="gallery-zoom"><svg class="v-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg></span>
-              <img src="./assets/images/screens/04-auto-generate-dialog-800.webp"
-                   srcset="./assets/images/screens/04-auto-generate-dialog-800.webp 800w, ./assets/images/screens/04-auto-generate-dialog.webp 1600w"
-                   sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 280px"
-                   alt="الاقتراح التلقائي والمعاينة"
-                   width="1600"
-                   height="1000"
-                   loading="lazy">
-            </span>
-            <span class="gallery-body">
-              <span class="gallery-badge">الروستر والتوزيع</span>
-              <span class="gallery-title">الاقتراح التلقائي والمعاينة</span>
-              <span class="gallery-desc">معاينة التغطية والتحذيرات وأولوية صرف الراحات.</span>
-            </span>
-          </button>
-
-          <button type="button" class="gallery-card" data-category="rests"
-                  data-full-src="./assets/images/screens/08-statistics-fairness.webp"
-                  data-badge="الراحات والإحصائيات"
-                  data-title="الإحصائيات وتوازن العبء"
-                  data-desc="مقارنة ساعات العمل والسهر واللونج وعمل الجمعة وأرصدة الراحات لكل ممرض.">
-            <span class="gallery-thumb"><span class="gallery-zoom"><svg class="v-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg></span>
-              <img src="./assets/images/screens/08-statistics-fairness-800.webp"
-                   srcset="./assets/images/screens/08-statistics-fairness-800.webp 800w, ./assets/images/screens/08-statistics-fairness.webp 1600w"
-                   sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 280px"
-                   alt="لوحة الإحصائيات وتوازن العبء"
-                   width="1600"
-                   height="1000"
-                   loading="lazy">
-            </span>
-            <span class="gallery-body">
-              <span class="gallery-badge">الراحات والإحصائيات</span>
-              <span class="gallery-title">الإحصائيات وتوازن العبء</span>
-              <span class="gallery-desc">مقارنة عادلة للساعات والنوبتجيات الثقيلة.</span>
-            </span>
-          </button>
-
-          <button type="button" class="gallery-card" data-category="exports"
-                  data-full-src="./assets/images/screens/16-exported-pdf-sample.webp"
-                  data-badge="التقارير والتصدير"
-                  data-title="نموذج كشف PDF للطباعة"
-                  data-desc="جدول أفقي عربي بدليل الألوان وخانات التوقيعات الرسمية.">
-            <span class="gallery-thumb gallery-thumb--contain"><span class="gallery-zoom"><svg class="v-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg></span>
-              <img src="./assets/images/screens/16-exported-pdf-sample-800.webp"
-                   srcset="./assets/images/screens/16-exported-pdf-sample-800.webp 800w, ./assets/images/screens/16-exported-pdf-sample.webp 1086w"
-                   sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 280px"
-                   alt="عينة كشف PDF مُصدّر"
-                   width="1086"
-                   height="374"
-                   loading="lazy">
-            </span>
-            <span class="gallery-body">
-              <span class="gallery-badge">التقارير والتصدير</span>
-              <span class="gallery-title">عينة كشف PDF الرسمي</span>
-              <span class="gallery-desc">تخطيط أفقي مرتب بخانات التوقيعات الثلاثة.</span>
-            </span>
-          </button>
-        </div>
-
-        <!-- Deferred On-Demand Remaining 12 Screenshots (Zero network requests until expanded) -->
-        <template id="gallery-more-template">
-          <button type="button" class="gallery-card" data-category="rests"
-                  data-full-src="./assets/images/screens/02-nurse-inspector-panel.webp"
-                  data-badge="الراحات والإحصائيات"
-                  data-title="لوحة الممرض الجانبية"
-                  data-desc="فصل بين الراحات المتاحة بالجدول ورصيد التسوية المالية مع تسجيل أو تصحيح التسوية.">
-            <span class="gallery-thumb"><span class="gallery-zoom"><svg class="v-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg></span>
-              <img src="./assets/images/screens/02-nurse-inspector-panel-800.webp" alt="لوحة الممرض الجانبية" width="1600" height="1000" loading="lazy">
-            </span>
-            <span class="gallery-body">
-              <span class="gallery-badge">الراحات والإحصائيات</span>
-              <span class="gallery-title">لوحة الممرض الجانبية</span>
-              <span class="gallery-desc">تفاصيل الساعات وأرصدة الراحات والتسوية المالية.</span>
-            </span>
-          </button>
-
-          <button type="button" class="gallery-card" data-category="roster"
-                  data-full-src="./assets/images/screens/03-month-year-picker.webp"
-                  data-badge="الروستر والتوزيع"
-                  data-title="اختيار الشهر والسنة"
-                  data-desc="تنقّل سريع لأي شهر أو سنة لإنشاء جدول جديد أو مراجعة جدول سابق.">
-            <span class="gallery-thumb"><span class="gallery-zoom"><svg class="v-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg></span>
-              <img src="./assets/images/screens/03-month-year-picker.webp" alt="منتقي الشهر والسنة" width="1600" height="1000" loading="lazy">
-            </span>
-            <span class="gallery-body">
-              <span class="gallery-badge">الروستر والتوزيع</span>
-              <span class="gallery-title">منتقي الشهر والسنة</span>
-              <span class="gallery-desc">تنقّل فوري بين الشهور دون مغادرة الجدول.</span>
-            </span>
-          </button>
-
-          <button type="button" class="gallery-card" data-category="roster"
-                  data-full-src="./assets/images/screens/05-repeat-week-dialog.webp"
-                  data-badge="الروستر والتوزيع"
-                  data-title="تكرار الأسبوع (السبت – الجمعة)"
-                  data-desc="نسخ نمط أسبوع عمل واحد لباقي الشهر لممرض محدد أو للقسم كله.">
-            <span class="gallery-thumb"><span class="gallery-zoom"><svg class="v-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg></span>
-              <img src="./assets/images/screens/05-repeat-week-dialog.webp" alt="أداة تكرار الأسبوع" width="1600" height="1000" loading="lazy">
-            </span>
-            <span class="gallery-body">
-              <span class="gallery-badge">الروستر والتوزيع</span>
-              <span class="gallery-title">تكرار الأسبوع</span>
-              <span class="gallery-desc">تعميم نمط الأسبوع حسب نظام المستشفى بضغطة.</span>
-            </span>
-          </button>
-
-          <button type="button" class="gallery-card" data-category="roster"
-                  data-full-src="./assets/images/screens/06-daily-view.webp"
-                  data-badge="الروستر والتوزيع"
-                  data-title="العرض اليومي للشيفتات"
-                  data-desc="عرض طاقم اليوم مجمّعًا حسب الشيفت (صباحي، نبطشية، لونج، سهر، وراحات).">
-            <span class="gallery-thumb"><span class="gallery-zoom"><svg class="v-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg></span>
-              <img src="./assets/images/screens/06-daily-view.webp" alt="العرض اليومي" width="1600" height="1000" loading="lazy">
-            </span>
-            <span class="gallery-body">
-              <span class="gallery-badge">الروستر والتوزيع</span>
-              <span class="gallery-title">العرض اليومي</span>
-              <span class="gallery-desc">مراجعة توزيع طاقم اليوم بوضوح تام.</span>
-            </span>
-          </button>
-
-          <button type="button" class="gallery-card" data-category="roster"
-                  data-full-src="./assets/images/screens/07-staff-management.webp"
-                  data-badge="الروستر والتوزيع"
-                  data-title="إدارة فريق التمريض"
-                  data-desc="إضافة فردية أو جماعية للأسماء مع ترتيب مرن بالسحب والإفلات.">
-            <span class="gallery-thumb"><span class="gallery-zoom"><svg class="v-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg></span>
-              <img src="./assets/images/screens/07-staff-management.webp" alt="إدارة فريق التمريض" width="1600" height="1000" loading="lazy">
-            </span>
-            <span class="gallery-body">
-              <span class="gallery-badge">الروستر والتوزيع</span>
-              <span class="gallery-title">إدارة فريق التمريض</span>
-              <span class="gallery-desc">إضافة جماعية سريعة وترتيب مرن للفريق.</span>
-            </span>
-          </button>
-
-          <button type="button" class="gallery-card" data-category="exports"
-                  data-full-src="./assets/images/screens/09-reports-tab.webp"
-                  data-badge="التقارير والتصدير"
-                  data-title="تبويب التقارير"
-                  data-desc="اختيار تقارير الجدول العام، جدول الممرض الفردي، السهرات، التغطية، أو أرصدة الراحات.">
-            <span class="gallery-thumb"><span class="gallery-zoom"><svg class="v-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg></span>
-              <img src="./assets/images/screens/09-reports-tab.webp" alt="تبويب التقارير" width="1600" height="1000" loading="lazy">
-            </span>
-            <span class="gallery-body">
-              <span class="gallery-badge">التقارير والتصدير</span>
-              <span class="gallery-title">تبويب التقارير</span>
-              <span class="gallery-desc">تقارير متخصصة جاهزة للتصدير السريع.</span>
-            </span>
-          </button>
-
-          <button type="button" class="gallery-card" data-category="exports"
-                  data-full-src="./assets/images/screens/10-export-backup-dialog.webp"
-                  data-badge="التقارير والتصدير"
-                  data-title="التصدير والنسخ الاحتياطي"
-                  data-desc="تصدير جداول PDF و Excel وحفظ واسترجاع نسخة احتياطية لقسم واحد أو لكل الأقسام.">
-            <span class="gallery-thumb"><span class="gallery-zoom"><svg class="v-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg></span>
-              <img src="./assets/images/screens/10-export-backup-dialog.webp" alt="نافذة التصدير والنسخ الاحتياطي" width="1600" height="1000" loading="lazy">
-            </span>
-            <span class="gallery-body">
-              <span class="gallery-badge">التقارير والتصدير</span>
-              <span class="gallery-title">التصدير والنسخ الاحتياطي</span>
-              <span class="gallery-desc">طباعة التقارير وحفظ نسخة احتياطية على جهازك.</span>
-            </span>
-          </button>
-
-          <button type="button" class="gallery-card" data-category="settings"
-                  data-full-src="./assets/images/screens/11-settings-departments-shifts.webp"
-                  data-badge="الإعدادات والاختصارات"
-                  data-title="إعدادات الأقسام والشيفتات"
-                  data-desc="إدارة الأقسام وتعديل رموز وساعات ورصيد كل شيفت حسب نظام مستشفاك.">
-            <span class="gallery-thumb"><span class="gallery-zoom"><svg class="v-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg></span>
-              <img src="./assets/images/screens/11-settings-departments-shifts.webp" alt="إعدادات الأقسام والشيفتات" width="1600" height="1000" loading="lazy">
-            </span>
-            <span class="gallery-body">
-              <span class="gallery-badge">الإعدادات والاختصارات</span>
-              <span class="gallery-title">الأقسام والشيفتات</span>
-              <span class="gallery-desc">مرونة كاملة في مسميات وساعات الشيفتات.</span>
-            </span>
-          </button>
-
-          <button type="button" class="gallery-card" data-category="rests"
-                  data-full-src="./assets/images/screens/12-settings-coverage-and-settlement.webp"
-                  data-badge="الراحات والإحصائيات"
-                  data-title="التغطية المتقدمة وتسوية الراحات"
-                  data-desc="ضبط مطلوب التغطية لكل يوم في الأسبوع مع استثناءات التواريخ وقيمة التسوية المالية.">
-            <span class="gallery-thumb"><span class="gallery-zoom"><svg class="v-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg></span>
-              <img src="./assets/images/screens/12-settings-coverage-and-settlement.webp" alt="التغطية والتسوية المالية" width="1600" height="1000" loading="lazy">
-            </span>
-            <span class="gallery-body">
-              <span class="gallery-badge">الراحات والإحصائيات</span>
-              <span class="gallery-title">التغطية والتسوية المالية</span>
-              <span class="gallery-desc">ضبط قواعد الأيام وقيمة بدل الراحة.</span>
-            </span>
-          </button>
-
-          <button type="button" class="gallery-card" data-category="settings"
-                  data-full-src="./assets/images/screens/13-settings-shortcuts.webp"
-                  data-badge="الإعدادات والاختصارات"
-                  data-title="اختصارات لوحة المفاتيح"
-                  data-desc="اختصارات مألوفة للتحرك السريع والنسخ واللصق والتراجع داخل الجدول.">
-            <span class="gallery-thumb"><span class="gallery-zoom"><svg class="v-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg></span>
-              <img src="./assets/images/screens/13-settings-shortcuts.webp" alt="إعدادات الاختصارات" width="1600" height="1000" loading="lazy">
-            </span>
-            <span class="gallery-body">
-              <span class="gallery-badge">الإعدادات والاختصارات</span>
-              <span class="gallery-title">اختصارات لوحة المفاتيح</span>
-              <span class="gallery-desc">تحكم سريع بالأسهم والنسخ والتراجع.</span>
-            </span>
-          </button>
-
-          <button type="button" class="gallery-card" data-category="settings"
-                  data-full-src="./assets/images/screens/14-about-and-license.webp"
-                  data-badge="الإعدادات والاختصارات"
-                  data-title="عن التطبيق وحالة الترخيص"
-                  data-desc="متابعة الفترة التجريبية، تفعيل النسخة، فحص التحديثات، وقنوات التواصل المباشر.">
-            <span class="gallery-thumb"><span class="gallery-zoom"><svg class="v-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg></span>
-              <img src="./assets/images/screens/14-about-and-license.webp" alt="شاشة عن التطبيق وحالة الترخيص" width="1600" height="1000" loading="lazy">
-            </span>
-            <span class="gallery-body">
-              <span class="gallery-badge">الإعدادات والاختصارات</span>
-              <span class="gallery-title">عن التطبيق والترخيص</span>
-              <span class="gallery-desc">متابعة حالة التفعيل والتحديثات والتواصل.</span>
-            </span>
-          </button>
-
-          <button type="button" class="gallery-card" data-category="exports"
-                  data-full-src="./assets/images/screens/17-exported-excel-sample.webp"
-                  data-badge="التقارير والتصدير"
-                  data-title="نموذج ملف Excel منظم"
-                  data-desc="ملف Excel جاهز للمراجعة الإدارية يحتوي على الجدول والإحصائيات والتغطية اليومية.">
-            <span class="gallery-thumb gallery-thumb--contain"><span class="gallery-zoom"><svg class="v-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg></span>
-              <img src="./assets/images/screens/17-exported-excel-sample.webp" alt="عينة Excel مُصدّر" width="1397" height="516" loading="lazy">
-            </span>
-            <span class="gallery-body">
-              <span class="gallery-badge">التقارير والتصدير</span>
-              <span class="gallery-title">عينة ملف Excel</span>
-              <span class="gallery-desc">ثلاث أوراق جاهزة للمراجعة الإدارية.</span>
-            </span>
-          </button>
-        </template>
-
-        <div class="gallery-actions-row">
-          <button type="button"
-                  id="gallery-toggle-btn"
-                  aria-expanded="false"
-                  aria-controls="gallery-grid"
-                  class="btn btn--outline">
-            <span data-gallery-toggle-label>شوف باقي صور البرنامج</span>
-          </button>
-        </div>
-
-        <noscript>
-          <p class="faq-support-note" style="margin-top:1rem;">
-            تظهر 4 لقطات أساسية هنا؛ لتوسيع باقي الشاشات أو تصفية المعرض يُرجى تفعيل JavaScript في المتصفح.
-          </p>
-        </noscript>
-      </div>
-    </section>
-
-    <!-- Accessible Lightbox Modal -->
-    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-title">
-      <div class="lightbox-bar">
-        <span id="lightbox-counter" class="lightbox-counter ltr-inline">1 / 4</span>
-        <button id="lightbox-close" type="button" class="lightbox-icon-btn" aria-label="إغلاق المعرض المكبر">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <div class="lightbox-stage">
-        <button id="lightbox-prev" type="button" class="lightbox-icon-btn" aria-label="الصورة السابقة">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-        </button>
-        <div class="lightbox-media-wrap">
-          <img id="lightbox-img" src="./assets/images/screens/01-generated-roster.webp" alt="">
-        </div>
-        <button id="lightbox-next" type="button" class="lightbox-icon-btn" aria-label="الصورة التالية">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-        </button>
-      </div>
-      <div class="lightbox-caption">
-        <span id="lightbox-badge" class="gallery-badge" style="color:var(--amber);"></span>
-        <h3 id="lightbox-title"></h3>
-        <p id="lightbox-desc"></p>
-      </div>
-    </div>
-
-    <!-- 6. Video Tutorials (On-Demand Poster Facades) -->
-    <section id="tutorials" class="section section--white">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">شروحات سريعة لكل جزء في البرنامج</h2>
-          <p class="section-subtitle">
-            أربعة فيديوهات قصيرة بتوضح طريقة الشغل الفعلية خطوة بخطوة.
-          </p>
-        </div>
-
-        <div class="tutorials-grid">
-          <article class="tutorial-card">
-            <div class="video-shell" style="border-radius:0; border:0;">
-              <div class="video-facade"
-                   data-video-src="./assets/videos/01-hero-full-tour.mp4"
-                   data-poster-src="./assets/images/posters/01-hero-full-tour-poster.webp"
-                   data-video-width="1582"
-                   data-video-height="854"
-                   data-video-label="شرح الجولة الكاملة داخل البرنامج">
-                <img src="./assets/images/posters/01-hero-full-tour-poster-800.webp"
-                     srcset="./assets/images/posters/01-hero-full-tour-poster-800.webp 800w, ./assets/images/posters/01-hero-full-tour-poster.webp 1582w"
-                     sizes="(max-width: 768px) 92vw, 560px"
-                     alt="شرح الجولة الكاملة داخل Rosteva" width="1582" height="854" loading="lazy">
-                <button type="button" class="video-facade-btn" aria-label="تشغيل فيديو: الجولة الكاملة">
-                  <span class="video-play-circle" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg></span>
-                </button>
-                <noscript><a href="./assets/videos/01-hero-full-tour.mp4" class="video-noscript-link">تشغيل / تنزيل الشرح</a></noscript>
-              </div>
-            </div>
-            <div class="tutorial-body">
-              <div class="tutorial-meta">
-                <span>1. الجولة الكاملة</span>
-                <span>54 ثانية &bull; بدون صوت</span>
-              </div>
-              <h3>من تجهيز القسم لحد تصدير الجدول</h3>
-              <p>إضافة الفريق والاقتراح التلقائي ومراجعة الإحصائيات والتصدير.</p>
-            </div>
-          </article>
-
-          <article class="tutorial-card">
-            <div class="video-shell" style="border-radius:0; border:0;">
-              <div class="video-facade"
-                   data-video-src="./assets/videos/02-smart-tools-and-rests.mp4"
-                   data-poster-src="./assets/images/posters/02-smart-tools-and-rests-poster.webp"
-                   data-video-width="1582"
-                   data-video-height="854"
-                   data-video-label="شرح الأدوات السريعة والراحات">
-                <img src="./assets/images/posters/02-smart-tools-and-rests-poster-800.webp"
-                     srcset="./assets/images/posters/02-smart-tools-and-rests-poster-800.webp 800w, ./assets/images/posters/02-smart-tools-and-rests-poster.webp 1582w"
-                     sizes="(max-width: 768px) 92vw, 560px"
-                     alt="شرح الأدوات السريعة والراحات في Rosteva" width="1582" height="854" loading="lazy">
-                <button type="button" class="video-facade-btn" aria-label="تشغيل فيديو: الأدوات السريعة والراحات">
-                  <span class="video-play-circle" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg></span>
-                </button>
-                <noscript><a href="./assets/videos/02-smart-tools-and-rests.mp4" class="video-noscript-link">تشغيل / تنزيل الشرح</a></noscript>
-              </div>
-            </div>
-            <div class="tutorial-body">
-              <div class="tutorial-meta">
-                <span>2. الأدوات السريعة والراحات</span>
-                <span>46 ثانية &bull; بدون صوت</span>
-              </div>
-              <h3>التلوين، عرض فقط، وتكرار الأسبوع</h3>
-              <p>تعبئة الشيفتات بسرعة وحماية الجدول الجاهز وتكرار نمط الأسبوع.</p>
-            </div>
-          </article>
-
-          <article class="tutorial-card">
-            <div class="video-shell" style="border-radius:0; border:0;">
-              <div class="video-facade"
-                   data-video-src="./assets/videos/03-departments-and-custom-rules.mp4"
-                   data-poster-src="./assets/images/posters/03-departments-and-custom-rules-poster.webp"
-                   data-video-width="1582"
-                   data-video-height="854"
-                   data-video-label="شرح الأقسام وتعديل القواعد">
-                <img src="./assets/images/posters/03-departments-and-custom-rules-poster-800.webp"
-                     srcset="./assets/images/posters/03-departments-and-custom-rules-poster-800.webp 800w, ./assets/images/posters/03-departments-and-custom-rules-poster.webp 1582w"
-                     sizes="(max-width: 768px) 92vw, 560px"
-                     alt="شرح الأقسام وتعديل القواعد في Rosteva" width="1582" height="854" loading="lazy">
-                <button type="button" class="video-facade-btn" aria-label="تشغيل فيديو: الأقسام والقواعد">
-                  <span class="video-play-circle" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg></span>
-                </button>
-                <noscript><a href="./assets/videos/03-departments-and-custom-rules.mp4" class="video-noscript-link">تشغيل / تنزيل الشرح</a></noscript>
-              </div>
-            </div>
-            <div class="tutorial-body">
-              <div class="tutorial-meta">
-                <span>3. الأقسام والقواعد</span>
-                <span>40 ثانية &bull; بدون صوت</span>
-              </div>
-              <h3>التنقل بين الأقسام وتعديل القواعد</h3>
-              <p>إدارة أكثر من قسم وضبط التغطية اليومية وقواعد العمل.</p>
-            </div>
-          </article>
-
-          <article class="tutorial-card">
-            <div class="video-shell" style="border-radius:0; border:0;">
-              <div class="video-facade"
-                   data-video-src="./assets/videos/04-exports-backup-and-offline.mp4"
-                   data-poster-src="./assets/images/posters/04-exports-backup-and-offline-poster.webp"
-                   data-video-width="1582"
-                   data-video-height="854"
-                   data-video-label="شرح التقارير والنسخ الاحتياطي">
-                <img src="./assets/images/posters/04-exports-backup-and-offline-poster-800.webp"
-                     srcset="./assets/images/posters/04-exports-backup-and-offline-poster-800.webp 800w, ./assets/images/posters/04-exports-backup-and-offline-poster.webp 1582w"
-                     sizes="(max-width: 768px) 92vw, 560px"
-                     alt="شرح التقارير والنسخ الاحتياطي في Rosteva" width="1582" height="854" loading="lazy">
-                <button type="button" class="video-facade-btn" aria-label="تشغيل فيديو: التقارير والنسخ الاحتياطي">
-                  <span class="video-play-circle" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg></span>
-                </button>
-                <noscript><a href="./assets/videos/04-exports-backup-and-offline.mp4" class="video-noscript-link">تشغيل / تنزيل الشرح</a></noscript>
-              </div>
-            </div>
-            <div class="tutorial-body">
-              <div class="tutorial-meta">
-                <span>4. التقارير والنسخ الاحتياطي</span>
-                <span>41 ثانية &bull; بدون صوت</span>
-              </div>
-              <h3>استخراج التقارير وحفظ نسخة احتياطية</h3>
-              <p>طباعة جدول القسم أو الممرض وأخذ نسخة احتياطية كاملة.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. Transparent Free Trial & Lifetime Activation Section -->
-    <section id="trial" class="section section--tinted">
-      <div class="container">
-        <div class="trial-card">
+        <div class="trial-card trial-card--light">
           <h2>جرّب Rosteva مجانًا لمدة 30 يومًا</h2>
           <p class="trial-lead">
-            بعد انتهاء التجربة، تقدر تفعّل البرنامج مدى الحياة على جهاز واحد بدفعة واحدة تبدأ من 250 جنيهًا، بدون اشتراكات شهرية أو سنوية.
+            حمّل البرنامج على جهاز <span class="ltr-inline">Windows</span> وابدأ تنظيم جدول قسمك فورًا بكامل المميزات بدون تسجيل حساب أو بيانات دفع.
           </p>
 
           <ul class="trial-benefits">
@@ -1005,52 +508,74 @@
             </li>
             <li>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-              <span>تفعيل مدى الحياة على جهاز واحد (من 250 جنيهًا)</span>
+              <span>يعمل بدون إنترنت بالكامل</span>
             </li>
             <li>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-              <span>بدون اشتراكات شهرية أو سنوية</span>
+              <span>تصدير PDF وExcel جاهز للطباعة</span>
             </li>
             <li>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-              <span>اختيار مبلغ أكبر لدعم التطوير اختياري بالكامل</span>
+              <span>حفظ محلي ونسخ احتياطي على جهازك</span>
             </li>
           </ul>
 
-          <div class="trial-actions">
-            <a href="https://github.com/automatechio/rosteva-releases/releases/latest"
-               data-rosteva-download
-               data-cta-id="pricing-trial-download"
-               class="btn btn--primary btn--lg desktop-only-cta">تحميل النسخة التجريبية (30 يومًا)</a>
-            <a href="#mobile-windows-notice"
-               data-cta-id="pricing-mobile-guide"
-               class="btn btn--primary btn--lg mobile-only-cta">حفظ رابط التحميل للكمبيوتر</a>
-            <a href="https://wa.me/201002686720?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20Rosteva"
-               target="_blank"
-               rel="noopener noreferrer"
-               data-cta-id="pricing-activate-whatsapp"
-               class="btn btn--outline btn--lg">
-              <svg class="v-icon brand-whatsapp" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/><path fill="currentColor" d="M8.4 6.1c.4-.2.8-.2 1 .3l1.3 2.8c.2.4.1.7-.2 1l-.9 1c.9 1.9 2.5 3.5 4.6 4.5l1-1.2c.3-.4.7-.4 1.1-.2l2.7 1.4c.4.2.5.5.4.9-.4 1.6-1.6 2.4-3 2.3-3.4-.3-8.8-4.1-10-8.4-.6-2.2.3-3.8 2-4.4Z"/></svg>
-              استفسر عن التفعيل
-            </a>
+          <div id="trial-download-box" class="download-switcher" data-switcher-mirror="download-switcher" data-store-enabled="false">
+            <div class="switcher-primary-row">
+              <a href="https://apps.microsoft.com/detail/9MVFV2GXL980"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 data-cta-id="trial-store-download"
+                 class="btn btn--primary btn--lg switcher-store-btn desktop-only-cta"
+                 hidden>
+                <svg class="v-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 3h8.5v8.5H3V3zm9.5 0H21v8.5h-8.5V3zM3 12.5h8.5V21H3v-8.5zm9.5 0H21V21h-8.5v-8.5z"/></svg>
+                <span class="switcher-btn-text">
+                  <span>التحميل من Microsoft Store</span>
+                  <span class="switcher-store-sub">الناشر الرسمي <span class="ltr-inline" data-store-publisher-label>AutomaTech.io</span></span>
+                </span>
+              </a>
+
+              <a href="https://github.com/automatechio/rosteva-releases/releases/latest"
+                 data-rosteva-download
+                 data-cta-id="trial-download"
+                 class="btn btn--primary btn--lg switcher-direct-btn desktop-only-cta">
+                <span>تحميل النسخة التجريبية (30 يومًا)</span>
+              </a>
+
+              <a href="#mobile-windows-notice"
+                 data-cta-id="trial-mobile-guide"
+                 class="btn btn--primary btn--lg mobile-only-cta">
+                <span>حفظ رابط التحميل للكمبيوتر</span>
+              </a>
+
+              <a href="https://wa.me/201002686720?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20Rosteva"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 data-cta-id="trial-activate-whatsapp"
+                 class="btn btn--outline btn--lg">
+                <svg class="v-icon brand-whatsapp" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/><path fill="currentColor" d="M8.4 6.1c.4-.2.8-.2 1 .3l1.3 2.8c.2.4.1.7-.2 1l-.9 1c.9 1.9 2.5 3.5 4.6 4.5l1-1.2c.3-.4.7-.4 1.1-.2l2.7 1.4c.4.2.5.5.4.9-.4 1.6-1.6 2.4-3 2.3-3.4-.3-8.8-4.1-10-8.4-.6-2.2.3-3.8 2-4.4Z"/></svg>
+                <span>تواصل للاستفسار أو التفعيل</span>
+              </a>
+            </div>
+
+            <p class="switcher-fallback-row desktop-only-cta" hidden>
+              جهازك مفيهوش Microsoft Store؟
+              <a href="https://github.com/automatechio/rosteva-releases/releases/latest"
+                 data-rosteva-download
+                 data-cta-id="trial-direct-fallback">حمّل ملف التثبيت المباشر</a>
+            </p>
           </div>
 
           <div class="read-only-note">
             <strong>بعد انتهاء التجربة:</strong>
-            تظل جداولك محفوظة ويمكنك استعراضها وتصديرها بصيغة PDF وExcel ونسخة احتياطية حتى بعد انتهاء التجربة. للاستمرار في التعديل واستخدام المميزات الكاملة، تقدر تفعّل نسختك مدى الحياة.
+            تظل جداولك وبيانات فريقك محفوظة على جهازك ويمكنك استعراضها وتصديرها بصيغة PDF وExcel وأخذ نسخة احتياطية في أي وقت. وعند الرغبة في الاستمرار بالتعديل وإضافة شهور جديدة يمكنك طلب تفعيل النسخة عبر واتساب.
           </div>
-
-          <!-- Founding 10 Campaign: strictly disabled/hidden by default until officially opened -->
-          <aside id="founding10-campaign" data-campaign-enabled="false" hidden style="margin-top:1.25rem;padding:1rem 1.25rem;border:1px solid #B7D8D6;border-radius:14px;background:#F0FDFA;text-align:right;">
-            <strong>برنامج أول 10 مختبرين (مغلق حاليًا):</strong>
-            ترخيص مجاني لمدة سنة كاملة مقابل تجربة شاملة للبرنامج وتقديم ملاحظات صادقة وعملية.
-          </aside>
         </div>
       </div>
     </section>
 
-    <!-- 8. About the Developer -->
-    <section id="founder" class="section section--white">
+    <!-- 4. About the Developer -->
+    <section id="founder" class="section section--tinted" data-studio-slot="founder">
       <div class="container">
         <article class="founder-card">
           <div>
@@ -1082,7 +607,7 @@
               </p>
             </div>
 
-            <div class="founder-social-block">
+            <div class="founder-social-block" data-studio-slot="social-links">
               <span class="founder-social-label">تواصل أو تابعني:</span>
               <a href="https://www.facebook.com/abdallahelahmar0/"
                  target="_blank"
@@ -1106,13 +631,13 @@
       </div>
     </section>
 
-    <!-- 9. Frequently Asked Questions -->
-    <section id="faq" class="section section--tinted">
+    <!-- 5. Essential Top 5 FAQs -->
+    <section id="faq" class="section section--white" data-studio-slot="faq-top">
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">الأسئلة الشائعة</h2>
           <p class="section-subtitle">
-            إجابات مختصرة عن الأسئلة الأساسية قبل ما تبدأ استخدام البرنامج.
+            أهم الإجابات السريعة قبل ما تبدأ استخدام البرنامج.
           </p>
         </div>
 
@@ -1129,103 +654,49 @@
 
           <details class="faq-item" name="rosteva-faq">
             <summary>
-              <span>هل أقدر أخصص نظام الشيفتات حسب طبيعة القسم؟</span>
+              <span>هل أقدر أعدّل الجدول وأراعي الإجازات بعد إنشائه؟</span>
               <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </summary>
             <div class="faq-answer">
-              <p>أيوه، تقدر تضيف أكثر من قسم وتعدّل أسماء الشيفتات وساعاتها ورصيد بدل الراحات ومطلوب التغطية اليومي لكل قسم براحتك.</p>
+              <p>طبعًا. تقدر تسجّل الإجازات والشيفتات اليدوية الأول وبعدها تستخدم الملء التلقائي، وتقدر تبدّل أي شيفت أو تتراجع وتفعّل وضع «عرض فقط» لحماية الجدول.</p>
             </div>
           </details>
 
           <details class="faq-item" name="rosteva-faq">
             <summary>
-              <span>هل أقدر أراعي الإجازات وطلبات أفراد الفريق؟</span>
+              <span>هل البرنامج محتاج إنترنت أو بيرفع بيانات الفريق؟</span>
               <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </summary>
             <div class="faq-answer">
-              <p>طبعًا. تقدر تسجّل الإجازات أو الأيام اللي حددتها يدويًا لأي ممرض، وبعدها تستخدم الملء التلقائي عشان يكمل باقي الجدول من غير ما يغيّر اختياراتك.</p>
+              <p>لأ، كل وظائف إعداد الجداول والحسابات والتصدير بتشتغل بدون إنترنت، وبياناتك بتتحفظ محليًا على جهازك فقط بدون رفع على أي سيرفرات.</p>
             </div>
           </details>
 
           <details class="faq-item" name="rosteva-faq">
             <summary>
-              <span>هل أقدر أعدّل الجدول بعد إنشائه؟</span>
+              <span>هل البرنامج بيشتغل على الموبايل أو أجهزة قديمة؟</span>
               <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </summary>
             <div class="faq-answer">
-              <p>أيوه، تقدر تعدّل أي يوم يدويًا، وتبدّل الشيفتات بين الممرضين، أو تتراجع عن أي خطوة، وبعد ما تخلص تقدر تشغّل وضع العرض فقط عشان الجدول يفضل محمي.</p>
+              <p>حاليًا Rosteva مصمم لأجهزة الكمبيوتر واللابتوب بنظام <span class="ltr-inline">Windows 10</span> أو <span class="ltr-inline">Windows 11 (64-bit)</span> فقط، ومفيش نسخة موبايل أو تشغيل من المتصفح.</p>
             </div>
           </details>
 
           <details class="faq-item" name="rosteva-faq">
             <summary>
-              <span>هل أقدر أطبع الجدول أو أصدّره؟</span>
+              <span>إيه اللي بيحصل بعد انتهاء التجربة المجانية (30 يومًا)؟</span>
               <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </summary>
             <div class="faq-answer">
-              <p>أيوه، تقدر تصدّر جدول الشهر كامل أو جدول ممرض فردي بصيغة PDF جاهز للطباعة بالتوقيعات، أو ملف Excel منسق لمراجعته ومشاركته.</p>
+              <p>جداولك وبيانات فريقك بتفضل محفوظة على جهازك وتقدر تعرضها وتصدّرها بصيغ PDF وExcel أو تاخد نسخة احتياطية في أي وقت؛ أما التعديل والاستيراد وإدارة التسويات فبتحتاج تفعيل النسخة.</p>
             </div>
           </details>
+        </div>
 
-          <details class="faq-item" name="rosteva-faq">
-            <summary>
-              <span>هل البرنامج محتاج إنترنت عشان يشتغل؟</span>
-              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <div class="faq-answer">
-              <p>لأ، كل وظائف إعداد الجداول والحسابات والتصدير شغالة بدون إنترنت. الإنترنت بيلزم فقط وقت تحميل البرنامج أو لو حبيت تراجع وجود تحديث جديد.</p>
-            </div>
-          </details>
-
-          <details class="faq-item" name="rosteva-faq">
-            <summary>
-              <span>هل بيانات الفريق بتفضل محفوظة على جهازي؟</span>
-              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <div class="faq-answer">
-              <p>أيوه، البيانات بتتحفظ محليًا على جهازك فقط بدون رفع على أي سيرفرات، وتقدر تاخد نسخة احتياطية وقت ما تحتاج؛ ومع ذلك يُنصح بقفل حساب الويندوز على الأجهزة المشتركة.</p>
-            </div>
-          </details>
-
-          <details class="faq-item" name="rosteva-faq">
-            <summary>
-              <span>هل البرنامج بيشتغل على الموبايل؟</span>
-              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <div class="faq-answer">
-              <p>حاليًا Rosteva مصمم لأجهزة الكمبيوتر واللابتوب بنظام Windows 10 أو Windows 11 (64-bit) فقط، ومفيش نسخة موبايل أو تشغيل من المتصفح.</p>
-            </div>
-          </details>
-
-          <details class="faq-item" name="rosteva-faq">
-            <summary>
-              <span>إيه تكلفة تفعيل النسخة الكاملة؟</span>
-              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <div class="faq-answer">
-              <p>التجربة المجانية لمدة 30 يومًا بكامل المميزات. بعد انتهائها تقدر تفعّل Rosteva مدى الحياة على جهاز واحد بدفعة واحدة تبدأ من 250 جنيهًا بدون اشتراكات شهرية أو سنوية، واختيار مبلغ أكبر لدعم تطوير البرنامج اختياري بالكامل.</p>
-            </div>
-          </details>
-
-          <details class="faq-item" name="rosteva-faq">
-            <summary>
-              <span>إيه اللي بيحصل بعد انتهاء التجربة المجانية؟</span>
-              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <div class="faq-answer">
-              <p>بياناتك وجداولك بتفضل موجودة وتقدر تعرضها وتصدّرها بصيغ PDF و Excel أو نسخة احتياطية؛ أما التعديل واستيراد النسخ وإدارة التسويات فبتحتاج تفعيل النسخة.</p>
-            </div>
-          </details>
-
-          <details class="faq-item" name="rosteva-faq">
-            <summary>
-              <span>لو احتجت مساعدة أو عندي اقتراح، أتواصل إزاي؟</span>
-              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <div class="faq-answer">
-              <p>تقدر تتواصل معانا مباشرة على <a href="https://wa.me/201002686720" target="_blank" rel="noopener noreferrer" style="color:var(--teal); font-weight:700; text-decoration:underline;">واتساب (<span class="ltr-inline">+20 100 268 6720</span>)</a> أو عبر البريد الإلكتروني <a href="mailto:automatech.io+rosteva-app@gmail.com" style="color:var(--teal); font-weight:700; text-decoration:underline;"><span class="ltr-inline">automatech.io+rosteva-app@gmail.com</span></a>.</p>
-            </div>
-          </details>
+        <div class="feature-guide-link-row">
+          <a href="./guide.html#faq-full" class="btn btn--outline" data-cta-id="faq-all-questions">
+            <span>عرض باقي الأسئلة الشائعة والشروحات</span>
+          </a>
         </div>
 
         <p class="faq-support-note">
@@ -1236,145 +707,9 @@
         </p>
       </div>
     </section>
-
-    <!-- 9.5 Compact Educational Guides Section -->
-    <section id="guides" class="section section--white">
-      <div class="container">
-        <div class="section-header">
-          <span class="en-micro" lang="en" dir="ltr">Nursing Scheduling Guides</span>
-          <h2 class="section-title">أدلة ومقالات عملية لتنظيم جداول التمريض</h2>
-          <p class="section-subtitle">
-            خطوات عملية وأفكار واضحة لمشرفي ورؤساء أقسام التمريض تساعدك على بناء روستر متوازن وتقليل أخطاء الحسابات اليومية.
-          </p>
-        </div>
-
-        <div class="guides-grid">
-          <article class="guide-card">
-            <a href="./blog/how-to-make-nursing-roster.html" class="guide-card-thumb" aria-label="اقرأ: دليل عمل روستر التمريض الشهري خطوة بخطوة">
-              <img src="./assets/images/screens/01-generated-roster-800.webp"
-                   alt="جدول روستر التمريض الشهري في برنامج روستيفا مع مؤشرات التغطية والساعات"
-                   width="800"
-                   height="500"
-                   loading="lazy"
-                   decoding="async">
-            </a>
-            <div class="guide-card-body">
-              <div class="guide-meta-row">
-                <span class="guide-category">تنظيم الروستر</span>
-                <span class="guide-date">6 دقائق قراءة</span>
-              </div>
-              <h3 class="guide-title">
-                <a href="./blog/how-to-make-nursing-roster.html">دليل عمل روستر التمريض الشهري خطوة بخطوة</a>
-              </h3>
-              <p class="guide-excerpt">
-                الترتيب العملي لتجهيز الجدول من تحديد احتياج كل شيفت ومراجعة الإجازات وحتى توزيع الراحات وساعات العمل بدقة.
-              </p>
-              <a href="./blog/how-to-make-nursing-roster.html" class="guide-read-link">
-                <span>اقرأ الدليل</span>
-                <svg class="v-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="guide-card">
-            <a href="./blog/nursing-roster-excel-vs-software.html" class="guide-card-thumb" aria-label="اقرأ: Excel أم برنامج متخصص؟ أفضل طريقة لتنظيم شيفتات التمريض">
-              <img src="./assets/images/screens/04-auto-generate-dialog-800.webp"
-                   alt="نافذة معاينة الاقتراح التلقائي لتوزيع الشيفتات في برنامج Rosteva"
-                   width="800"
-                   height="500"
-                   loading="lazy"
-                   decoding="async">
-            </a>
-            <div class="guide-card-body">
-              <div class="guide-meta-row">
-                <span class="guide-category">مقارنة الأدوات</span>
-                <span class="guide-date">5 دقائق قراءة</span>
-              </div>
-              <h3 class="guide-title">
-                <a href="./blog/nursing-roster-excel-vs-software.html">Excel أم برنامج متخصص؟ أفضل طريقة لتنظيم شيفتات التمريض</a>
-              </h3>
-              <p class="guide-excerpt">
-                مقارنة متوازنة بين الورق وExcel والبرامج المتخصصة، ومتى يكفي Excel مقابل الحاجة إلى أداة بقواعد جاهزة للتمريض.
-              </p>
-              <a href="./blog/nursing-roster-excel-vs-software.html" class="guide-read-link">
-                <span>اقرأ المقارنة</span>
-                <svg class="v-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="guide-card">
-            <a href="./blog/fair-shift-distribution-nursing.html" class="guide-card-thumb" aria-label="اقرأ: إزاي توزّع شيفتات التمريض والراحات بشكل عادل؟">
-              <img src="./assets/images/screens/08-statistics-fairness-800.webp"
-                   alt="لوحة الإحصائيات وتوازن توزيع الشيفتات وساعات العمل بين الممرضين"
-                   width="800"
-                   height="500"
-                   loading="lazy"
-                   decoding="async">
-            </a>
-            <div class="guide-card-body">
-              <div class="guide-meta-row">
-                <span class="guide-category">عدالة التوزيع</span>
-                <span class="guide-date">6 دقائق قراءة</span>
-              </div>
-              <h3 class="guide-title">
-                <a href="./blog/fair-shift-distribution-nursing.html">إزاي توزّع شيفتات التمريض والراحات بشكل عادل؟</a>
-              </h3>
-              <p class="guide-excerpt">
-                كيف تراعي الساعات الفردية والإجازات وتوازن الشيفتات الثقيلة وبدل الراحات بشفافية وفق لوائح المكان.
-              </p>
-              <a href="./blog/fair-shift-distribution-nursing.html" class="guide-read-link">
-                <span>اقرأ المقال</span>
-                <svg class="v-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>
-              </a>
-            </div>
-          </article>
-        </div>
-
-        <div class="guides-actions">
-          <a href="./blog/index.html" class="btn btn--glass btn--lg" data-cta-id="homepage-all-guides">
-            <span>عرض كل الأدلة والمقالات</span>
-            <svg class="v-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10. Final Download & Contact CTA -->
-    <section id="cta-final" class="section section--white">
-      <div class="container">
-        <div class="final-cta-card">
-          <h2>جاهز تنظّم جدول الشهر الجاي بهدوء؟</h2>
-          <p>
-            حمّل النسخة التجريبية لمدة 30 يومًا على جهاز Windows، أو تواصل معنا لو عندك أي استفسار.
-          </p>
-          <div class="hero-ctas" style="margin-bottom:0;">
-            <a href="https://github.com/automatechio/rosteva-releases/releases/latest"
-               data-rosteva-download
-               data-cta-id="final-download"
-               class="btn btn--light btn--lg desktop-only-cta">
-              <span>تحميل Rosteva <span class="ltr-inline" data-rosteva-version>—</span> لويندوز</span>
-            </a>
-            <a href="#mobile-windows-notice"
-               data-cta-id="final-mobile-guide"
-               class="btn btn--light btn--lg mobile-only-cta">
-              <span>حفظ رابط التحميل للكمبيوتر</span>
-            </a>
-            <a href="https://wa.me/201002686720?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20Rosteva"
-               target="_blank"
-               rel="noopener noreferrer"
-               data-cta-id="final-whatsapp"
-               class="btn btn--ghost-light btn--lg">
-              <svg class="v-icon brand-whatsapp" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/><path fill="currentColor" d="M8.4 6.1c.4-.2.8-.2 1 .3l1.3 2.8c.2.4.1.7-.2 1l-.9 1c.9 1.9 2.5 3.5 4.6 4.5l1-1.2c.3-.4.7-.4 1.1-.2l2.7 1.4c.4.2.5.5.4.9-.4 1.6-1.6 2.4-3 2.3-3.4-.3-8.8-4.1-10-8.4-.6-2.2.3-3.8 2-4.4Z"/></svg>
-              <span>تواصل عبر واتساب</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <!-- 11. Simplified 3-Column Footer -->
+  <!-- Simplified 3-Column Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -1397,15 +732,14 @@
         </div>
 
         <div>
-          <h3 class="footer-heading">روابط الصفحة</h3>
+          <h3 class="footer-heading">روابط سريعة</h3>
           <ul class="footer-links">
+            <li><a href="#top">الرئيسية</a></li>
             <li><a href="#features">المميزات</a></li>
-            <li><a href="#gallery">صور البرنامج</a></li>
-            <li><a href="#tutorials">الشروحات</a></li>
-            <li><a href="#trial">التجربة المجانية</a></li>
-            <li><a href="#founder">عن المطور</a></li>
+            <li><a href="./guide.html">دليل البرنامج</a></li>
+            <li><a href="./blog/index.html">المدونة والأدلة</a></li>
+            <li><a href="#trial">التحميل والتجربة</a></li>
             <li><a href="#faq">الأسئلة الشائعة</a></li>
-            <li><a href="./blog/index.html">الأدلة والمقالات</a></li>
             <li><a href="./privacy.html">سياسة الخصوصية</a></li>
           </ul>
         </div>
@@ -1423,6 +757,12 @@
               <a href="mailto:automatech.io+rosteva-app@gmail.com">
                 <svg class="v-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>
                 <span class="ltr-inline">automatech.io+rosteva-app@gmail.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://youtu.be/eULrs4QbSMM" target="_blank" rel="noopener noreferrer" data-cta-id="footer-youtube">
+                <svg class="v-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 16 12 10 15" fill="currentColor" stroke="none"/></svg>
+                الشرح التوضيحي على YouTube
               </a>
             </li>
             <li><a href="https://github.com/automatechio/rosteva-releases/releases" target="_blank" rel="noopener noreferrer">صفحة الإصدارات الرسمية على <span class="ltr-inline">GitHub</span></a></li>
@@ -1448,6 +788,34 @@
       </div>
     </div>
   </footer>
+
+  <!-- On-Demand Narrated YouTube Demo Modal -->
+  <div id="youtube-demo-modal"
+       class="yt-modal"
+       role="dialog"
+       aria-modal="true"
+       aria-hidden="true"
+       aria-labelledby="youtube-modal-title"
+       data-modal-backdrop>
+    <div class="yt-modal-dialog">
+      <div class="yt-modal-head">
+        <h2 id="youtube-modal-title" class="yt-modal-title">شاهد Rosteva أثناء العمل (شرح بالصوت العربي)</h2>
+        <div class="yt-modal-head-actions">
+          <a href="https://youtu.be/eULrs4QbSMM"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="yt-modal-ext">فتح على YouTube</a>
+          <button id="youtube-modal-close"
+                  type="button"
+                  class="lightbox-icon-btn"
+                  aria-label="إغلاق نافذة الفيديو">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="youtube-modal-frame" class="yt-modal-frame-wrap"></div>
+    </div>
+  </div>
 
   <a class="floating-wa" href="https://wa.me/201002686720" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب" data-cta-id="floating-whatsapp">
     <span class="wa-label">محتاج مساعدة؟</span>

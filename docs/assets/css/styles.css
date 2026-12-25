@@ -1634,8 +1634,8 @@ html{scroll-padding-top:6rem} .v-icon{display:inline-block;width:1.15em;height:1
 @keyframes rosteva-soft-in{from{transform:translateY(8px);opacity:.88}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:no-preference){.hero-copy{animation:rosteva-rise .35s var(--ease-out) both}.app-frame{animation:rosteva-rise .4s var(--ease-out) both}.floating-wa{animation:rosteva-soft-in .4s .1s var(--ease-out) both}.v-enter{animation:rosteva-soft-in .45s var(--ease-out) both}.mobile-drawer.is-open .mobile-drawer-panel{animation:rosteva-soft-in .22s var(--ease-out) both}.faq-item[open] .faq-answer{animation:rosteva-soft-in .22s var(--ease-out) both}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero-copy,.app-frame,.v-enter{opacity:1!important;transform:none!important}.hero-title-accent{-webkit-text-fill-color:initial;background:none;color:var(--teal)}}
-.mobile-hero-actions{display:none}.hero .mobile-companion-card{margin-top:1.5rem;margin-bottom:0}.floating-wa.is-obstructing{visibility:hidden;pointer-events:none}.floating-wa .wa-circle{background:#12864d}.floating-wa:is(:hover,:focus-visible) .wa-circle{background:#106d40}
-@media(max-width:900px){.mobile-hero-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:.55rem;margin-bottom:1rem}.mobile-hero-actions .btn{padding:.65rem .9rem;font-size:.87rem;min-height:44px}.hero .mobile-companion-card{margin-top:1.15rem}.hero-tagline{margin-bottom:1.15rem}}
+.mobile-hero-actions{display:none}.mobile-store-trust{display:none}.hero:has(.download-switcher[data-store-enabled="false"]) .mobile-store-trust,.mobile-store-trust[hidden]{display:none!important}.hero .mobile-companion-card{margin-top:1.5rem;margin-bottom:0}.floating-wa.is-obstructing{visibility:hidden;pointer-events:none}.floating-wa .wa-circle{background:#12864d}.floating-wa:is(:hover,:focus-visible) .wa-circle{background:#106d40}
+@media(max-width:900px){.mobile-hero-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:.55rem;margin-bottom:.75rem}.mobile-hero-actions .btn{padding:.65rem .9rem;font-size:.87rem;min-height:44px}.mobile-store-trust:not([hidden]){display:flex;justify-content:center;margin:0 0 1rem}.mobile-store-trust-link{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.4rem;padding:.38rem .85rem;border-radius:999px;background:rgba(15,76,92,.06);border:1px solid rgba(15,76,92,.14);color:var(--teal);font-size:.8rem;font-weight:700;text-decoration:none;transition:background-color .2s ease,border-color .2s ease,color .2s ease}.mobile-store-trust-link:is(:hover,:focus-visible){background:rgba(15,76,92,.12);border-color:rgba(15,76,92,.28);color:var(--navy)}.hero .mobile-companion-card{margin-top:1.15rem}.hero-tagline{margin-bottom:1.15rem}}
 @media(max-width:560px){.hero-title{font-size:clamp(1.76rem,7vw,2.45rem);text-wrap:initial}.hero-copy>.en-micro{margin-bottom:.65rem}.hero-badge{margin-bottom:.85rem;justify-content:center;row-gap:.2rem}.hero-badge-sep{display:none}.hero-desc{line-height:1.65}.hero .hero-tagline{font-size:.84rem}.hero .release-meta-line{font-size:.72rem;margin-bottom:1rem}.hero .app-frame-bar{min-height:0}.mobile-hero-actions .btn{flex:1;min-width:0}}
 @media(max-width:560px){.hero .trust-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;max-width:27rem;margin-inline:auto}.hero .trust-strip li{justify-content:center;min-width:0;line-height:1.45;border-radius:12px;font-size:.69rem;padding:.43rem .3rem;text-align:center}.hero .trust-strip li>span,.hero .trust-strip .ltr-inline{min-width:0;max-width:100%;overflow-wrap:anywhere}.hero .trust-strip svg{width:14px;height:14px}}
 
@@ -2405,5 +2405,139 @@ body:has(.mobile-drawer.is-open,.lightbox.is-open,.yt-modal.is-open) .floating-w
   .feature-tab-btn{
     font-size:.82rem;
     padding:.55rem .5rem;
+  }
+}
+
+/* =========================================================
+   Official Pure SVG + CSS "Magnetic Snap" Animated Rosteva Logo
+   ========================================================= */
+.rosteva-logo-sting{
+  --sting-dur:1.6s;
+  --sting-ease:cubic-bezier(.22,1,.36,1);
+  display:block;
+  flex-shrink:0;
+  overflow:visible;
+  transform-origin:center;
+}
+.rosteva-logo-sting--trial{
+  --sting-dur:2s;
+  width:56px;
+  height:56px;
+  margin:0 auto .85rem;
+}
+.trial-logo-wrap{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.rosteva-logo-sting .frame-interior,
+.rosteva-logo-sting .header-bar,
+.rosteva-logo-sting .bar-1,
+.rosteva-logo-sting .bar-2,
+.rosteva-logo-sting .bar-3,
+.rosteva-logo-sting .frame-outer,
+.rosteva-logo-sting .ring-left,
+.rosteva-logo-sting .ring-right,
+.rosteva-logo-sting .sheen-rect{
+  transform-box:fill-box;
+  transform-origin:center;
+}
+.rosteva-logo-sting .sheen-rect{
+  opacity:0;
+  pointer-events:none;
+}
+
+.rosteva-logo-sting.is-playing{
+  animation:rosteva-sting-pulse var(--sting-dur) var(--sting-ease) both;
+}
+.rosteva-logo-sting.is-playing .bar-1{
+  animation:rosteva-bar-left var(--sting-dur) var(--sting-ease) 0ms both;
+}
+.rosteva-logo-sting.is-playing .bar-2{
+  animation:rosteva-bar-right var(--sting-dur) var(--sting-ease) 60ms both;
+}
+.rosteva-logo-sting.is-playing .bar-3{
+  animation:rosteva-bar-left var(--sting-dur) var(--sting-ease) 120ms both;
+}
+.rosteva-logo-sting.is-playing .frame-interior{
+  animation:rosteva-interior-bloom var(--sting-dur) var(--sting-ease) both;
+}
+.rosteva-logo-sting.is-playing .header-bar{
+  animation:rosteva-header-wipe var(--sting-dur) var(--sting-ease) both;
+}
+.rosteva-logo-sting.is-playing .frame-outer{
+  animation:rosteva-frame-reveal var(--sting-dur) var(--sting-ease) both;
+}
+.rosteva-logo-sting.is-playing .ring-left{
+  animation:rosteva-ring-pop var(--sting-dur) var(--sting-ease) 0ms both;
+}
+.rosteva-logo-sting.is-playing .ring-right{
+  animation:rosteva-ring-pop var(--sting-dur) var(--sting-ease) 70ms both;
+}
+.rosteva-logo-sting.is-playing .sheen-rect{
+  animation:rosteva-sheen-sweep var(--sting-dur) var(--sting-ease) both;
+}
+
+@keyframes rosteva-bar-left{
+  0%{opacity:0;transform:translateX(-115%) scaleX(1.08)}
+  24%{opacity:1;transform:translateX(3.5%) scaleX(.985)}
+  34%,100%{opacity:1;transform:translateX(0) scaleX(1)}
+}
+@keyframes rosteva-bar-right{
+  0%{opacity:0;transform:translateX(115%) scaleX(1.08)}
+  24%{opacity:1;transform:translateX(-3.5%) scaleX(.985)}
+  34%,100%{opacity:1;transform:translateX(0) scaleX(1)}
+}
+@keyframes rosteva-interior-bloom{
+  0%,26%{opacity:0;transform:scale(.92)}
+  58%,100%{opacity:1;transform:scale(1)}
+}
+@keyframes rosteva-header-wipe{
+  0%,28%{opacity:0;clip-path:inset(0 100% 0 0)}
+  31%{opacity:1}
+  62%,100%{opacity:1;clip-path:inset(0 0 0 0)}
+}
+@keyframes rosteva-frame-reveal{
+  0%,28%{opacity:0;transform:scale(.96)}
+  64%,100%{opacity:1;transform:scale(1)}
+}
+@keyframes rosteva-ring-pop{
+  0%,38%{opacity:0;transform:translateY(-26%) scale(.82)}
+  56%{opacity:1;transform:translateY(4%) scale(1.05)}
+  66%,100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes rosteva-sheen-sweep{
+  0%,65%{opacity:0;transform:translateX(-140%)}
+  74%{opacity:.52}
+  92%{opacity:0;transform:translateX(165%)}
+  100%{opacity:0;transform:translateX(165%)}
+}
+@keyframes rosteva-sting-pulse{
+  0%,66%{transform:scale(1)}
+  82%{transform:scale(1.028)}
+  96%,100%{transform:scale(1)}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .rosteva-logo-sting,
+  .rosteva-logo-sting.is-playing,
+  .rosteva-logo-sting.is-playing *{
+    animation:none !important;
+    transition:none !important;
+  }
+  .rosteva-logo-sting .frame-interior,
+  .rosteva-logo-sting .header-bar,
+  .rosteva-logo-sting .bar-1,
+  .rosteva-logo-sting .bar-2,
+  .rosteva-logo-sting .bar-3,
+  .rosteva-logo-sting .frame-outer,
+  .rosteva-logo-sting .ring-left,
+  .rosteva-logo-sting .ring-right{
+    opacity:1 !important;
+    transform:none !important;
+    clip-path:none !important;
+  }
+  .rosteva-logo-sting .sheen-rect{
+    opacity:0 !important;
   }
 }

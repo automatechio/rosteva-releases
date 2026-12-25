@@ -277,15 +277,23 @@
   });
 
   // 5c. Store-Ready Dual Download Switcher (+ optional mirrors)
-  function syncDownloadSwitcher(switcher, sourceConfig) {
-    var cfg = sourceConfig || switcher;
-    var enabled = cfg.getAttribute('data-store-enabled') === 'true';
-    var storeId = (cfg.getAttribute('data-store-id') || '9MVFV2GXL980').trim();
-    var customUrl = (cfg.getAttribute('data-store-url') || '').trim();
-    var publisher = (cfg.getAttribute('data-store-publisher') || 'AutomaTech.io').trim();
+  function resolveStoreConfig(cfg) {
+    var enabled = Boolean(cfg && cfg.getAttribute('data-store-enabled') === 'true');
+    var storeId = ((cfg && cfg.getAttribute('data-store-id')) || '9MVFV2GXL980').trim();
+    var customUrl = ((cfg && cfg.getAttribute('data-store-url')) || '').trim();
+    var publisher = ((cfg && cfg.getAttribute('data-store-publisher')) || 'AutomaTech.io').trim();
     var storeHref = /^https?:\/\//i.test(customUrl)
       ? customUrl
       : 'https://apps.microsoft.com/detail/' + encodeURIComponent(storeId);
+    return { enabled: enabled, publisher: publisher, storeHref: storeHref };
+  }
+
+  function syncDownloadSwitcher(switcher, sourceConfig) {
+    var cfg = sourceConfig || switcher;
+    var state = resolveStoreConfig(cfg);
+    var enabled = state.enabled;
+    var storeHref = state.storeHref;
+    var publisher = state.publisher;
 
     var nextAttr = enabled ? 'true' : 'false';
     if (switcher !== cfg && switcher.getAttribute('data-store-enabled') !== nextAttr) {
@@ -313,6 +321,17 @@
     }
   }
 
+  function syncMobileStoreTrust(primary) {
+    var mobileTrust = document.getElementById('mobile-store-trust');
+    if (!mobileTrust) return;
+    var state = resolveStoreConfig(primary);
+    mobileTrust.hidden = !state.enabled;
+    var link = mobileTrust.querySelector('[data-store-trust-link]') || mobileTrust.querySelector('a');
+    if (link) {
+      link.setAttribute('href', state.storeHref);
+    }
+  }
+
   function syncAllDownloadSwitchers() {
     var primary = document.querySelector('[data-studio-slot="download-switcher"]');
     var mirrors = Array.prototype.slice.call(
@@ -323,6 +342,7 @@
       mirrors.forEach(function (m) {
         syncDownloadSwitcher(m, primary);
       });
+      syncMobileStoreTrust(primary);
     } else {
       mirrors.forEach(function (m) {
         syncDownloadSwitcher(m, m);
@@ -678,5 +698,51 @@
       .catch(function () {
         applyFallbackLinks();
       });
+  })();
+
+  // 8. Pure SVG "Magnetic Snap" Logo Choreography (Navbar + Trial Accent)
+  (function initLogoSting() {
+    var reducedQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    function prefersReduced() {
+      return Boolean(reducedQuery && reducedQuery.matches);
+    }
+
+    function playSting(svg, durationMs) {
+      if (!svg || prefersReduced() || svg.dataset.stingLock === '1') return;
+      svg.dataset.stingLock = '1';
+      svg.classList.remove('is-playing');
+      void svg.getBoundingClientRect();
+      svg.classList.add('is-playing');
+      window.setTimeout(function () {
+        svg.classList.remove('is-playing');
+        svg.dataset.stingLock = '0';
+      }, durationMs + 120);
+    }
+
+    var navBrand = document.querySelector('#site-nav .brand-link');
+    var navLogo = navBrand && navBrand.querySelector('.rosteva-logo-sting');
+    if (navLogo) {
+      playSting(navLogo, 1600);
+      navBrand.addEventListener('mouseenter', function () {
+        playSting(navLogo, 1600);
+      });
+      navBrand.addEventListener('focus', function () {
+        playSting(navLogo, 1600);
+      });
+    }
+
+    var trialSection = document.getElementById('trial');
+    var trialLogo = trialSection && trialSection.querySelector('.rosteva-logo-sting--trial');
+    if (trialSection && trialLogo && !prefersReduced() && typeof IntersectionObserver === 'function') {
+      var trialObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            playSting(trialLogo, 2000);
+            trialObserver.unobserve(trialSection);
+          }
+        });
+      }, { threshold: 0.35 });
+      trialObserver.observe(trialSection);
+    }
   })();
 })();

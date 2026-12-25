@@ -745,4 +745,40 @@
       trialObserver.observe(trialSection);
     }
   })();
+
+  // 9. Lazy Scroll-Triggered Comparison Motion Video (#comparison)
+  (function initComparisonMotion() {
+    var videos = Array.prototype.slice.call(document.querySelectorAll('.comparison-motion-video[data-src]'));
+    if (!videos.length || typeof IntersectionObserver !== 'function') return;
+
+    var reducedQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    function prefersReduced() {
+      return Boolean(reducedQuery && reducedQuery.matches);
+    }
+
+    videos.forEach(function (video) {
+      var container = video.closest('.comparison-motion-wrap') || video;
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (prefersReduced()) {
+            if (!video.paused) video.pause();
+            return;
+          }
+          if (entry.isIntersecting) {
+            if (!video.getAttribute('src')) {
+              var src = video.getAttribute('data-src');
+              if (src) video.setAttribute('src', src);
+            }
+            var playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+              playPromise.catch(function () {});
+            }
+          } else if (video.getAttribute('src') && !video.paused) {
+            video.pause();
+          }
+        });
+      }, { threshold: 0.3 });
+      observer.observe(container);
+    });
+  })();
 })();

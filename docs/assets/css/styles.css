@@ -2541,3 +2541,28 @@ body:has(.mobile-drawer.is-open,.lightbox.is-open,.yt-modal.is-open) .floating-w
     opacity:0 !important;
   }
 }
+
+/* Comparison Paper-to-Rosteva Scroll-Triggered Showcase */
+.comparison-motion-wrap{
+  max-width:720px;
+  margin:0 auto 2rem;
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid rgba(23,45,70,.12);
+  background:#0F1E30;
+  box-shadow:0 18px 42px -18px rgba(15,30,48,.28),0 4px 14px rgba(15,76,92,.08);
+}
+.comparison-motion-video{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  background:#0F1E30;
+}
+@media(max-width:560px){
+  .comparison-motion-wrap{
+    margin:0 auto 1.5rem;
+    border-radius:16px;
+  }
+}

@@ -1,11 +1,11 @@
 {
-    "version":  "1.2.1",
+    "version":  "1.3.0",
     "releaseDate":  "2026-12-31",
     "notes":  [
-                  "إصلاح خطأ تم رصده في الإصدار السابق.",
-                  "تحسين استقرار حفظ البيانات والتصدير."
+                  "إضافة تحسينات جديدة تساعد في إعداد الجدول ومراجعته بسرعة أعلى.",
+                  "تحسين وضوح التقارير والإحصائيات وسهولة الاستخدام."
               ],
-    "downloadUrl":  "https://github.com/automatechio/rosteva-releases/releases/download/v1.2.1/Rosteva_Setup_1.2.1.exe",
-    "sha256":  "0900732884b496ef0e26fde7539e64c8eebe1a66fdd421d24e8fb21f3f5ebc76",
-    "fileSizeBytes":  13856555
+    "downloadUrl":  "https://github.com/automatechio/rosteva-releases/releases/download/v1.3.0/Rosteva_Setup_1.3.0.exe",
+    "sha256":  "a5863dead06d4a6f046d30d7e383cb2c785329b8a6bcceee2c9b56a8d0aca503",
+    "fileSizeBytes":  13904274
 }
